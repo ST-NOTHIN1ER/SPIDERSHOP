@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque de Livres & Guides — SPIDER SHOP #8</title>
+  <meta name="description" content="Accédez à la bibliothèque gratuite de SPIDER SHOP. Guides de jeux, manuels techniques, astuces d'optimisation et livres numériques offerts à la communauté.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Fallback links for alternate path depths -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <style>
+    .library-hero-section {
+      padding: 120px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+    }
+    .library-tabs {
+      display: flex;
+      gap: 10px;
+      background: var(--color-surface);
+      padding: 6px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      width: fit-content;
+      margin: 24px auto 0;
+      overflow-x: auto;
+      max-width: 95vw;
+    }
+    .library-tab-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+    .library-tab-btn.active {
+      background: var(--color-accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--color-accent-glow);
+    }
+    .doc-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all var(--transition-normal);
+      overflow: hidden;
+    }
+    .doc-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--color-accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 20px var(--color-accent-glow);
+    }
+    .doc-type-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .add-doc-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 1500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .add-doc-modal-dialog {
+      max-width: 550px;
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 0 40px var(--color-accent-glow);
+    }
+  </style>
+</head>
+<body class="page-library">
+
+  <!-- ========================================================================
+       1. FIXED NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" id="navBrandLogo">
+        <!-- Stylized Spider SVG (Phantom Troupe #8) -->
+        <svg class="spider-emblem" viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M42 42 C28 28, 14 24, 6 36 M40 48 C24 43, 9 47, 4 62 M40 55 C25 56, 11 67, 8 82 M42 62 C30 72, 17 87, 14 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M58 42 C72 28, 86 24, 94 36 M60 48 C76 43, 91 47, 96 62 M60 55 C75 56, 89 67, 92 82 M58 62 C70 72, 83 87, 86 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 22 L50 14 L54 22 Z" fill="#ff1a1a" />
+            <circle cx="47" cy="20" r="1.5" fill="#ffffff" />
+            <circle cx="53" cy="20" r="1.5" fill="#ffffff" />
+            <ellipse cx="50" cy="34" rx="9" ry="8" fill="#8b0000" stroke="#cc0000" stroke-width="2" />
+            <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000" stroke="#ff1a1a" stroke-width="1.5" />
+            <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="900" font-size="16" fill="#ffffff" letter-spacing="-0.5">8</text>
+          </g>
+        </svg>
+        <span class="glitch-text" data-text="SPIDER SHOP">SPIDER SHOP</span>
+      </a>
+
+      <nav class="navbar-nav" id="navbarNav">
+        <a href="index.html" class="nav-link" id="navHome" data-i18n="nav_home">Accueil</a>
+        <a href="shop.html" class="nav-link" id="navShop" data-i18n="nav_shop">Boutique</a>
+        <a href="library.html" class="nav-link active" id="navLibrary" data-i18n="nav_library">Bibliothèque</a>
+        <a href="support.html" class="nav-link" id="navSupport" data-i18n="nav_support">Assistance</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <!-- Language Switcher -->
+        <div class="lang-toggle" id="langToggle">
+          <button type="button" class="lang-btn active" data-lang="fr" id="langFrBtn">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" id="langEnBtn">EN</button>
+        </div>
+
+        <a href="cart.html" class="cart-btn" id="navCartBtn" aria-label="Panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+
+        <!-- Dynamic User Auth Container -->
+        <div class="auth-nav-container" id="authNavContainer">
+          <a href="auth.html" class="btn btn-sm btn-outline" id="navLoginBtn" data-i18n="nav_login">Connexion</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Menu Mobile" onclick="document.getElementById('navbarNav').classList.toggle('open'); this.classList.toggle('active')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. LIBRARY HERO
+       ======================================================================== -->
+  <section class="library-hero-section">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="hero-tag" style="background:rgba(124,58,237,0.15); border-color:rgba(124,58,237,0.3); color:#a855f7; margin-bottom:12px;">
+        ESPACE DE CONNAISSANCES & GUIDES GRATUITS
+      </div>
+      <h1 style="font-size:2.6rem; color:#ffffff; margin-bottom:12px;">BIBLIOTHÈQUE SPIDER SHOP</h1>
+      <p style="color:var(--color-text-muted); max-width:680px; margin:0 auto 24px;">
+        Accédez librement à nos guides d'optimisation PC/Mobile, solutions de jeux rares et manuels d'installation réservés aux membres.
+      </p>
+
+      <!-- Search inside library -->
+      <div style="max-width:500px; margin:0 auto; position:relative;">
+        <input type="text" id="librarySearchInput" class="form-control" placeholder="Rechercher un guide, PDF ou livre gratuit..." oninput="handleLibrarySearch(this.value)" style="border-radius:var(--radius-full); padding:12px 20px 12px 42px; background:var(--color-surface);">
+        <span style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--color-text-muted);">🔍</span>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="library-tabs" id="libTabs">
+        <button type="button" class="library-tab-btn active" data-cat="all" onclick="selectLibCategory('all', this)">TOUS LES DOCUMENTS</button>
+        <button type="button" class="library-tab-btn" data-cat="guides" onclick="selectLibCategory('guides', this)">🎮 GUIDES DE JEUX</button>
+        <button type="button" class="library-tab-btn" data-cat="tutorials" onclick="selectLibCategory('tutorials', this)">⚙️ TUTORIELS</button>
+        <button type="button" class="library-tab-btn" data-cat="manuals" onclick="selectLibCategory('manuals', this)">📋 MANUELS</button>
+        <button type="button" class="library-tab-btn" data-cat="books" onclick="selectLibCategory('books', this)">📖 LIVRES GRATUITS</button>
+      </div>
+
+      <!-- Admin Add Document Button (Only visible if Admin) -->
+      <div id="adminAddDocBox" style="display:none; margin-top:20px;">
+        <button type="button" class="btn btn-sm btn-outline" style="border-color:var(--color-accent); color:var(--color-accent-light);" onclick="openAddDocModal()">
+          + Ajouter un Nouveau Document (Admin)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. DOCUMENTS GRID
+       ======================================================================== -->
+  <main style="padding:60px 0 100px;">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <div style="font-size:0.95rem; color:var(--color-text-muted);">
+          Affichage de <strong id="libCountDisplay" style="color:#ffffff;">0</strong> documents disponibles
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="products-grid" id="libraryDocumentsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:var(--space-xl);">
+        <!-- Loaded via JavaScript -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       4. MODAL: AJOUTER UN DOCUMENT (ADMIN ONLY)
+       ======================================================================== -->
+  <div class="add-doc-modal-backdrop" id="addDocModal">
+    <div class="add-doc-modal-dialog">
+      <button type="button" onclick="closeAddDocModal()" style="position:absolute; top:18px; right:18px; color:#fff; font-size:24px; cursor:pointer;" aria-label="Fermer">&times;</button>
+      
+      <h3 style="color:#ffffff; font-size:1.5rem; margin-bottom:18px;">Ajouter un Document à la Bibliothèque</h3>
+      
+      <form onsubmit="handleCreateDoc(event)">
+        <div class="form-group">
+          <label class="form-label">Titre du document <span class="required">*</span></label>
+          <input type="text" id="docTitleInput" class="form-control" required placeholder="Ex: Guide Stratégique Spider-Man 2">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Catégorie <span class="required">*</span></label>
+          <select id="docCategorySelect" class="form-select">
+            <option value="guides">Guides de Jeux</option>
+            <option value="tutorials">Tutoriels</option>
+            <option value="manuals">Manuels</option>
+            <option value="books">Livres Gratuits</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Format / Type</label>
+          <select id="docTypeSelect" class="form-select">
+            <option value="pdf">PDF</option>
+            <option value="epub">EPUB</option>
+            <option value="zip">Archive ZIP</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description courte</label>
+          <textarea id="docDescInput" class="form-textarea" placeholder="Description du contenu..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAddDocModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary btn-sm">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. FOOTER
+       ======================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--space-2xl); padding:var(--space-3xl) 0 var(--space-xl);">
+        <div class="footer-col">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <svg viewBox="0 0 100 100" width="30" height="30" fill="none">
+              <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000"/>
+              <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani'" font-weight="900" font-size="16" fill="#ffffff">8</text>
+            </svg>
+            <span style="font-family:var(--font-heading); font-size:1.4rem; font-weight:800; color:#fff;">SPIDER SHOP</span>
+          </div>
+          <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            Plateforme gaming de la Brigade Fantôme #8. Jeux rares vérifiés, torrents sécurisés et assistance continue.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:#10b981;">
+            <span class="status-indicator-dot" style="width:8px; height:8px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></span>
+            <span>Serveurs en ligne • Sécurité SHA-256</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Navigation</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="index.html" style="color:inherit;">Accueil</a></li>
+            <li><a href="shop.html" style="color:inherit;">Boutique Complète</a></li>
+            <li><a href="shop.html?category=pc" style="color:inherit;">Jeux PC</a></li>
+            <li><a href="shop.html?category=mobile" style="color:inherit;">Jeux Mobile</a></li>
+            <li><a href="library.html" style="color:inherit;">Bibliothèque de Guides</a></li>
+            <li><a href="support.html" style="color:inherit;">Support & WhatsApp Bot</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Espace Client</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="auth.html" style="color:inherit;">Connexion Client</a></li>
+            <li><a href="auth.html?mode=register" style="color:inherit;">Créer un Compte</a></li>
+            <li><a href="profile.html" style="color:inherit;">Mon Profil & Historique</a></li>
+            <li><a href="cart.html" style="color:inherit;">Mon Panier</a></li>
+            <li><a href="admin/index.html" style="color:rgba(204,0,0,0.7); font-size:0.85rem;">Accès Administration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Paiements Sécurisés</h4>
+          <p style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom:12px;">
+            Règlement direct en FCFA via services sécurisés :
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Wave</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Djamo</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Orange Money</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Push</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Visa</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Mastercard</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--color-border); padding:20px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.85rem; color:var(--color-text-subtle);">
+        <div>&copy; 2026 SPIDER SHOP — Phantom Troupe Edition #8. Tous droits réservés.</div>
+        <div style="display:flex; gap:16px;">
+          <span>Confidentialité</span>
+          <span>Conditions Générales</span>
+          <span>Sécurité</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SCRIPTS
+       ======================================================================== -->
+  <script src="js/security.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Library Controller -->
+  <script>
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    const SEED_DOCUMENTS = [
+      {
+        id: 'doc_spider_guide',
+        title: "Guide d'Optimisation 4K & Installation de Mods — Spider-Man 2",
+        category: 'guides',
+        type: 'pdf',
+        size: '18.4 MB',
+        pages: 64,
+        description: "Guide étape par étape pour installer le pack Phantom Troupe #8, régler les configurations Ultra Ray-Tracing et débloquer les 60 FPS constants sur GPU modeste.",
+        author: "Brigade Tech #8",
+        downloadUrl: '#'
+      },
+      {
+        id: 'doc_elden_secrets',
+        title: "Le Grimoire Perdu de Shadow of the Erdtree — Builds Secrets",
+        category: 'guides',
+        type: 'pdf',
+        size: '32.1 MB',
+        pages: 110,
+        description: "Cartographie exhaustive de toutes les armes secrètes, talismans et quêtes cachées. Format haute définition imprimable.",
+        author: "Lord Santa",
+        downloadUrl: '#'
+      },
+      {
+        id: 'doc_torrent_security',
+        title: "Manuel de Téléchargement Torrents Sécurisé & Vérification SHA-256",
+        category: 'manuals',
+        type: 'pdf',
+        size: '8.2 MB',
+        pages: 28,
+        description: "Comprendre le protocole BitTorrent, configurer qBittorrent avec proxy anonyme et vérifier les sommes de contrôle pour une sécurité absolue.",
+        author: "Spider Security Unit",
+        downloadUrl: '#'
+      },
+      {
+        id: 'doc_mobile_emulation',
+        title: "Tutoriel d'Émulation Mobile & Restauration APKs Obsolètes",
+        category: 'tutorials',
+        type: 'pdf',
+        size: '14.0 MB',
+        pages: 45,
+        description: "Comment relancer les grands jeux Android hors-ligne dont les serveurs officiels ont fermé, avec patch de sauvegarde infinie.",
+        author: "Phantom Mobile",
+        downloadUrl: '#'
+      },
+      {
+        id: 'doc_cyberpunk_lore',
+        title: "L'Art et l'Histoire de Night City — Livre d'Art Numérique Offert",
+        category: 'books',
+        type: 'epub',
+        size: '54.5 MB',
+        pages: 180,
+        description: "Magnifique recueil d'illustrations, concept-arts et archives inédites sur l'univers Cyberpunk et les technologies Netrunner.",
+        author: "Cyber Archiviste",
+        downloadUrl: '#'
+      },
+      {
+        id: 'doc_network_privacy',
+        title: "Guide de la Confidentialité Numérique pour Gamers",
+        category: 'books',
+        type: 'pdf',
+        size: '11.8 MB',
+        pages: 72,
+        description: "Protégez votre identité en ligne, préservez votre anonymat face aux trackers et configurez un réseau gaming chiffré.",
+        author: "Security Phantom",
+        downloadUrl: '#'
+      }
+    ];
+
+    function selectLibCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.library-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderLibrary();
+    }
+
+    function handleLibrarySearch(query) {
+      searchQuery = query.trim().toLowerCase();
+      renderLibrary();
+    }
+
+    function getDocuments() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('spidershop_library') || '[]');
+        if (stored && stored.length > 0) return stored;
+      } catch (e) {}
+      return SEED_DOCUMENTS;
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('libraryDocumentsGrid');
+      const countEl = document.getElementById('libCountDisplay');
+      if (!grid) return;
+
+      let docs = getDocuments();
+
+      if (currentCategory !== 'all') {
+        docs = docs.filter(d => d.category === currentCategory);
+      }
+
+      if (searchQuery) {
+        docs = docs.filter(d => 
+          (d.title && d.title.toLowerCase().includes(searchQuery)) ||
+          (d.description && d.description.toLowerCase().includes(searchQuery)) ||
+          (d.author && d.author.toLowerCase().includes(searchQuery))
+        );
+      }
+
+      if (countEl) countEl.textContent = docs.length;
+
+      if (docs.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:50px; color:var(--color-text-muted);">
+            Aucun document ne correspond à votre recherche.
+          </div>
+        `;
+        return;
+      }
+
+      const typeIcons = {
+        pdf: '📄',
+        epub: '📖',
+        zip: '📦'
+      };
+
+      grid.innerHTML = docs.map(d => {
+        const icon = typeIcons[d.type] || '📄';
+        return `
+          <div class="doc-card" id="doc-${d.id}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div class="doc-type-icon">${icon}</div>
+              <span class="badge badge-outline" style="border-color:var(--color-accent); color:var(--color-accent-light); font-size:0.75rem;">
+                ${(d.type || 'PDF').toUpperCase()} • ${d.size || '10 MB'}
+              </span>
+            </div>
+
+            <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:8px; line-height:1.3;">
+              ${d.title}
+            </h3>
+
+            <p style="color:var(--color-text-muted); font-size:0.88rem; line-height:1.5; margin-bottom:16px; flex:1;">
+              ${d.description}
+            </p>
+
+            <div style="font-size:0.8rem; color:var(--color-text-subtle); margin-bottom:16px;">
+              Auteur : <span style="color:#ffffff;">${d.author || 'Spider Shop'}</span> • Gratuit
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="handleDownloadDoc('${d.title}')">
+                Télécharger
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="handlePreviewDoc('${d.title}')">
+                Consulter
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleDownloadDoc(title) {
+      alert(`Téléchargement gratuit lancé pour : "${title}" !`);
+    }
+
+    function handlePreviewDoc(title) {
+      alert(`Ouverture du lecteur interactif pour : "${title}"`);
+    }
+
+    // Admin Add Document Handlers
+    function checkAdminPrivileges() {
+      if (window.Auth && window.Auth.isAdmin()) {
+        const adminBox = document.getElementById('adminAddDocBox');
+        if (adminBox) adminBox.style.display = 'block';
+      }
+    }
+
+    function openAddDocModal() {
+      const modal = document.getElementById('addDocModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeAddDocModal() {
+      const modal = document.getElementById('addDocModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function handleCreateDoc(e) {
+      e.preventDefault();
+      const title = document.getElementById('docTitleInput').value.trim();
+      const category = document.getElementById('docCategorySelect').value;
+      const type = document.getElementById('docTypeSelect').value;
+      const desc = document.getElementById('docDescInput').value.trim();
+
+      const newDoc = {
+        id: 'doc_' + Date.now(),
+        title: title,
+        category: category,
+        type: type,
+        size: '12.5 MB',
+        pages: 50,
+        description: desc || 'Document officiel SPIDER SHOP.',
+        author: window.Auth ? window.Auth.getCurrentUser()?.username : 'Admin',
+        downloadUrl: '#'
+      };
+
+      const docs = getDocuments();
+      docs.unshift(newDoc);
+      localStorage.setItem('spidershop_library', JSON.stringify(docs));
+
+      closeAddDocModal();
+      renderLibrary();
+      alert('Document ajouté avec succès à la bibliothèque !');
+    }
+
+    function updateNavbar() {
+      const authBox = document.getElementById('authNavContainer');
+      if (authBox && window.Auth && window.Auth.isLoggedIn()) {
+        const user = window.Auth.getCurrentUser();
+        const initial = (user.username || 'U').charAt(0).toUpperCase();
+        authBox.innerHTML = `
+          <a href="profile.html" class="nav-avatar-btn" style="display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-full); color:#fff; text-decoration:none;">
+            <span style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem; box-shadow:0 0 8px var(--color-primary-glow);">${initial}</span>
+            <span style="font-weight:600; font-size:0.85rem;">${user.username}</span>
+          </a>
+        `;
+      }
+      const badge = document.getElementById('navCartBadge');
+      if (badge && window.Cart) {
+        badge.textContent = window.Cart.getCount();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLibrary();
+      updateNavbar();
+      checkAdminPrivileges();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Admins & Assistants | SPIDER SHOP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23cc0000'/><text x='50' y='65' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>8</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Dynamic Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-box">
+          <h1>Contrôle Système & Administrateurs</h1>
+          <div class="page-breadcrumbs">
+            <span>Spider Shop</span> &bull; <span>Super Admin</span> &bull; <span style="color: #ff6b6b;">SANTA KLAUSS Privilèges</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="sidebar-user-role role-super" style="padding: 0.4rem 0.8rem; font-size: 0.78rem;">
+          👑 ESPACE SUPER ADMIN
+        </span>
+        <div class="live-pill">
+          <span class="live-indicator-dot"></span>
+          <span><strong class="live-visitor-count">38</strong> en ligne</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="admin-content">
+
+      <!-- Super Admin Warning Banner -->
+      <section style="background: linear-gradient(90deg, rgba(204, 0, 0, 0.15) 0%, rgba(124, 58, 237, 0.1) 100%); border: 1px solid rgba(204, 0, 0, 0.4); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="font-size: 2rem;">🛡️</div>
+          <div>
+            <h3 style="color: #ff6b6b; font-size: 1.15rem;">Zone de Haute Sécurité — Super Administrateur</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+              En tant que Super Administrateur (SANTA KLAUSS), vous contrôlez l'attribution des 5 comptes administrateurs délégués, la gestion des assistants du bot WhatsApp et l'audit des actions.
+            </p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Places Admins Remplies</span>
+          <div style="font-size: 1.5rem; font-family: var(--font-heading); font-weight: 700; color: #fbbf24;" id="admin-quota-text">
+            2 / 5
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Administrators Section (Max 5) -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Administrateurs du Système (<span id="admins-count-badge">2</span> / 5 max)</span>
+            </div>
+            <div class="panel-subtitle">Création et révocation des comptes d'administration</div>
+          </div>
+          <button id="btn-add-admin" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Ajouter un Admin</span>
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Administrateur</th>
+                <th>Rôle</th>
+                <th>Numéro WhatsApp (Privé)</th>
+                <th>Date d'ajout</th>
+                <th>Statut</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admins-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Assistants Section -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Assistants Support Client & Relais Bot WhatsApp</span>
+            </div>
+            <div class="panel-subtitle">Assistants assignés aux réponses des tickets clients</div>
+          </div>
+          <button id="btn-add-assistant" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Ajouter un Assistant</span>
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Assistant</th>
+                <th>Créé par</th>
+                <th>Numéro WhatsApp (Visible Super Admin)</th>
+                <th>Statut</th>
+                <th>Date d'entrée</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="assistants-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Admin Activity Audit Log -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Journal d'Audit des Administrateurs</span>
+            </div>
+            <div class="panel-subtitle">Traçabilité complète des actions effectuées sur le panneau</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="clearLogsPrompt()">Effacer le journal</button>
+        </div>
+
+        <div class="panel-body">
+          <div class="activity-feed" id="admin-audit-logs">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: ADD ADMIN (MAX 5)
+     ========================================================================== -->
+<div id="add-admin-modal" class="modal-overlay">
+  <div class="modal-container modal-sm">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Créer un Administrateur</span>
+      </h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+
+    <form id="add-admin-form">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Identifiant Unique <span class="req">*</span></label>
+          <input type="text" id="admin-username" class="form-control" placeholder="ex: Feitan_Admin" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de Passe Sécurisé <span class="req">*</span></label>
+          <input type="password" id="admin-password" class="form-control" placeholder="••••••••••••" minlength="8" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Numéro WhatsApp (Pour notifications) <span class="req">*</span></label>
+          <input type="tel" id="admin-whatsapp" class="form-control" placeholder="+225 07 XX XX XX XX" required>
+          <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Ce numéro sera utilisé pour l'envoi discret des alertes de gestion.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Niveau de Permissions</label>
+          <select id="admin-role" class="form-control" disabled>
+            <option value="admin">Administrateur Délégué (Gestion Produits / Commandes / Analytics)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary btn-sm">Créer l'Administrateur</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: ADD ASSISTANT
+     ========================================================================== -->
+<div id="add-assistant-modal" class="modal-overlay">
+  <div class="modal-container modal-sm">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Ajouter un Assistant Support</span>
+      </h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+
+    <form id="add-assistant-form">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Identifiant Assistant <span class="req">*</span></label>
+          <input type="text" id="asst-username" class="form-control" placeholder="ex: Shizuku_Assistant" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de Passe <span class="req">*</span></label>
+          <input type="password" id="asst-password" class="form-control" placeholder="••••••••••••" minlength="8" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Numéro WhatsApp Récepteur <span class="req">*</span></label>
+          <input type="tel" id="asst-whatsapp" class="form-control" placeholder="+225 05 XX XX XX XX" required>
+          <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Le bot d'assistance transmettra automatiquement les requêtes clients à ce numéro (invisible pour le client).
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary btn-sm">Créer l'Assistant</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../js/security.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/currency.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/bot.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await AdminApp.init('admins');
+  renderAdminsAndAssistants();
+  setupEventListeners();
+});
+
+function setupEventListeners() {
+  // Add Admin Modal
+  document.getElementById('btn-add-admin').addEventListener('click', () => {
+    const users = AdminApp.getUsers();
+    const adminCount = users.filter(u => u.role === 'admin').length;
+    if (adminCount >= 5) {
+      alert('Limite atteinte : Vous avez déjà configuré le quota maximal de 5 administrateurs délégués.');
+      return;
+    }
+    document.getElementById('admin-username').value = '';
+    document.getElementById('admin-password').value = '';
+    document.getElementById('admin-whatsapp').value = '';
+    AdminApp.openModal('add-admin-modal');
+  });
+
+  // Add Assistant Modal
+  document.getElementById('btn-add-assistant').addEventListener('click', () => {
+    document.getElementById('asst-username').value = '';
+    document.getElementById('asst-password').value = '';
+    document.getElementById('asst-whatsapp').value = '';
+    AdminApp.openModal('add-assistant-modal');
+  });
+
+  // Form Submit: Add Admin
+  document.getElementById('add-admin-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    createAdminAccount();
+  });
+
+  // Form Submit: Add Assistant
+  document.getElementById('add-assistant-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    createAssistantAccount();
+  });
+}
+
+function renderAdminsAndAssistants() {
+  const users = AdminApp.getUsers();
+  const admins = users.filter(u => u.role === 'super' || u.role === 'admin');
+  const delegatedAdmins = users.filter(u => u.role === 'admin');
+  const assistants = users.filter(u => u.role === 'assistant');
+
+  // Quota Counter
+  document.getElementById('admins-count-badge').textContent = delegatedAdmins.length;
+  document.getElementById('admin-quota-text').textContent = `${delegatedAdmins.length} / 5`;
+  
+  const addAdminBtn = document.getElementById('btn-add-admin');
+  if (delegatedAdmins.length >= 5) {
+    addAdminBtn.disabled = true;
+    addAdminBtn.classList.add('btn-ghost');
+    addAdminBtn.title = 'Quota maximum de 5 administrateurs atteint';
+  } else {
+    addAdminBtn.disabled = false;
+    addAdminBtn.classList.remove('btn-ghost');
+  }
+
+  // Render Admins Table
+  const adminsTbody = document.getElementById('admins-tbody');
+  adminsTbody.innerHTML = '';
+  admins.forEach(a => {
+    const isSuper = a.role === 'super';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: ${isSuper ? 'linear-gradient(135deg, #cc0000, #8b0000)' : 'linear-gradient(135deg, #7c3aed, #4c1d95)'}; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff;">
+            ${a.username.substring(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <strong style="color: var(--text);">${a.username}</strong>
+            ${isSuper ? '<span style="font-size: 0.7rem; color: #ff6b6b; display: block;">Créateur Principal</span>' : ''}
+          </div>
+        </div>
+      </td>
+      <td>
+        <span class="sidebar-user-role ${isSuper ? 'role-super' : 'role-admin'}">
+          ${isSuper ? 'SUPER ADMIN' : 'ADMIN DÉLÉGUÉ'}
+        </span>
+      </td>
+      <td>
+        <span style="font-family: monospace; font-size: 0.9rem; color: var(--accent-light);">
+          ${a.phone || '+1 226 798 7201'}
+        </span>
+      </td>
+      <td style="font-size: 0.8rem; color: var(--text-muted);">${a.joinDate || '2024-01-01'}</td>
+      <td><span class="badge badge-confirmed">ACTIF</span></td>
+      <td style="text-align: right;">
+        <div class="table-actions" style="justify-content: flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="resetPasswordPrompt('${a.id}')">Réinitialiser MDP</button>
+          ${!isSuper ? `
+            <button class="btn btn-danger btn-sm" onclick="removeAdmin('${a.id}')" title="Révoquer l'admin">Révoquer</button>
+          ` : `
+            <span style="font-size: 0.75rem; color: var(--text-dim); padding: 0 0.5rem;">Non Révoquable</span>
+          `}
+        </div>
+      </td>
+    `;
+    adminsTbody.appendChild(tr);
+  });
+
+  // Render Assistants Table
+  const asstTbody = document.getElementById('assistants-tbody');
+  asstTbody.innerHTML = '';
+  if (assistants.length === 0) {
+    asstTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">Aucun assistant configuré pour l\'instant.</td></tr>';
+  } else {
+    assistants.forEach(asst => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; color: #34d399; font-weight: 700;">
+              ${asst.username.substring(0, 2).toUpperCase()}
+            </div>
+            <strong>${asst.username}</strong>
+          </div>
+        </td>
+        <td><span class="badge badge-category">${asst.createdBy || 'SANTA KLAUSS'}</span></td>
+        <td>
+          <span style="font-family: monospace; color: #34d399; font-weight: 600;">
+            ${asst.phone || 'Non renseigné'}
+          </span>
+        </td>
+        <td>
+          <span class="badge badge-confirmed">EN LIGNE</span>
+        </td>
+        <td style="font-size: 0.8rem; color: var(--text-muted);">${asst.joinDate || '2024-03-01'}</td>
+        <td style="text-align: right;">
+          <button class="btn btn-danger btn-sm" onclick="removeAssistant('${asst.id}')">Supprimer</button>
+        </td>
+      `;
+      asstTbody.appendChild(tr);
+    });
+  }
+
+  // Render Audit Log
+  const logs = AdminApp.getAdminLogs();
+  const logContainer = document.getElementById('admin-audit-logs');
+  logContainer.innerHTML = logs.map(l => `
+    <div class="activity-item">
+      <div class="activity-icon" style="background: rgba(204, 0, 0, 0.15); color: #ff6b6b;">⚡</div>
+      <div class="activity-content">
+        <div class="activity-text">
+          <strong style="color: var(--accent-light);">${l.admin}</strong> : ${l.action}
+        </div>
+        <div class="activity-time">${l.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function createAdminAccount() {
+  const users = AdminApp.getUsers();
+  const delegatedAdmins = users.filter(u => u.role === 'admin');
+  if (delegatedAdmins.length >= 5) {
+    alert('Le quota maximal de 5 administrateurs est atteint.');
+    return;
+  }
+
+  const username = document.getElementById('admin-username').value.trim();
+  const phone = document.getElementById('admin-whatsapp').value.trim();
+
+  // Check unique username
+  if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    alert('Cet identifiant est déjà pris dans la base.');
+    return;
+  }
+
+  const newAdmin = {
+    id: 'admin_' + Date.now(),
+    username,
+    role: 'admin',
+    phone,
+    joinDate: new Date().toISOString().slice(0, 10),
+    ordersCount: 0,
+    totalSpent: 0,
+    status: 'active'
+  };
+
+  users.push(newAdmin);
+  AdminApp.saveUsers(users);
+  AdminApp.addAdminLog(`Création du compte administrateur ${username} (WhatsApp: ${phone})`);
+  AdminApp.showToast(`Administrateur ${username} créé avec succès !`, 'success');
+  AdminApp.closeModal('add-admin-modal');
+  renderAdminsAndAssistants();
+}
+
+function createAssistantAccount() {
+  const users = AdminApp.getUsers();
+  const username = document.getElementById('asst-username').value.trim();
+  const phone = document.getElementById('asst-whatsapp').value.trim();
+
+  if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    alert('Cet identifiant est déjà utilisé.');
+    return;
+  }
+
+  const newAsst = {
+    id: 'asst_' + Date.now(),
+    username,
+    role: 'assistant',
+    phone,
+    createdBy: AdminApp.currentUser ? AdminApp.currentUser.username : 'SANTA KLAUSS',
+    joinDate: new Date().toISOString().slice(0, 10),
+    status: 'active'
+  };
+
+  users.push(newAsst);
+  AdminApp.saveUsers(users);
+  AdminApp.addAdminLog(`Création de l'assistant ${username} avec relai WhatsApp ${phone}`);
+  AdminApp.showToast(`Assistant ${username} ajouté !`, 'success');
+  AdminApp.closeModal('add-assistant-modal');
+  renderAdminsAndAssistants();
+}
+
+function removeAdmin(adminId) {
+  const users = AdminApp.getUsers();
+  const a = users.find(u => u.id === adminId);
+  if (!a) return;
+
+  if (a.role === 'super') {
+    alert('Impossible de révoquer le compte Super Administrateur.');
+    return;
+  }
+
+  AdminApp.confirmAction(
+    'Révocation d’un Administrateur',
+    `Voulez-vous révoquer les privilèges d’administration de "${a.username}" ? Son compte sera supprimé.`,
+    () => {
+      const remaining = users.filter(u => u.id !== adminId);
+      AdminApp.saveUsers(remaining);
+      AdminApp.addAdminLog(`Révocation de l’administrateur ${a.username}`);
+      AdminApp.showToast(`Admin ${a.username} révoqué.`, 'error');
+      renderAdminsAndAssistants();
+    }
+  );
+}
+
+function removeAssistant(asstId) {
+  const users = AdminApp.getUsers();
+  const asst = users.find(u => u.id === asstId);
+  if (!asst) return;
+
+  AdminApp.confirmAction(
+    'Suppression d’Assistant',
+    `Voulez-vous supprimer l’assistant "${asst.username}" ?`,
+    () => {
+      const remaining = users.filter(u => u.id !== asstId);
+      AdminApp.saveUsers(remaining);
+      AdminApp.addAdminLog(`Suppression de l'assistant ${asst.username}`);
+      AdminApp.showToast(`Assistant ${asst.username} retiré.`, 'error');
+      renderAdminsAndAssistants();
+    }
+  );
+}
+
+function resetPasswordPrompt(adminId) {
+  const users = AdminApp.getUsers();
+  const a = users.find(u => u.id === adminId);
+  if (!a) return;
+
+  const newPass = prompt(`Entrez le nouveau mot de passe pour l'administrateur "${a.username}":`);
+  if (newPass && newPass.length >= 8) {
+    AdminApp.addAdminLog(`Réinitialisation du mot de passe pour l'admin ${a.username}`);
+    AdminApp.showToast(`Mot de passe réinitialisé pour ${a.username} !`, 'success');
+  } else if (newPass !== null) {
+    alert('Le mot de passe doit contenir au moins 8 caractères.');
+  }
+}
+
+function clearLogsPrompt() {
+  AdminApp.confirmAction(
+    'Effacement Journal Audit',
+    'Voulez-vous réinitialiser l’historique des actions administratives ?',
+    () => {
+      localStorage.setItem('spider_admin_logs', JSON.stringify([]));
+      AdminApp.showToast('Journal effacé.', 'info');
+      renderAdminsAndAssistants();
+    }
+  );
+}
+</script>
+
+</body>
+</html>

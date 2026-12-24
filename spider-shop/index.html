@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SPIDER SHOP - Votre univers gaming ultime. Jeux PC, Mobile, livres et bien plus. Paiement Wave, Djamo, Orange Money." />
+  <meta name="keywords" content="spider shop, jeux pc, jeux mobile, gaming, wave, djamo, orange money, FCFA" />
+  <meta property="og:title" content="SPIDER SHOP - Gaming Universe" />
+  <meta property="og:description" content="Jeux PC et Mobile rares, livres gaming, paiement mobile money" />
+  <title>SPIDER SHOP — Gaming Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0a0a0f;color:#f0f0f5;font-family:'Inter',sans-serif;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0a0f}::-webkit-scrollbar-thumb{background:#cc0000;border-radius:3px}
+
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);height:64px;display:flex;align-items:center}
+    .nav-inner{max-width:1300px;margin:0 auto;width:100%;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+    .nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+    .nav-brand-name{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:#cc0000;letter-spacing:.05em}
+    .nav-links{display:flex;gap:.1rem;flex:1;justify-content:center;flex-wrap:wrap}
+    .nav-link{color:#9090a8;text-decoration:none;font-size:.85rem;font-weight:500;padding:.45rem .75rem;border-radius:.4rem;transition:all .2s;white-space:nowrap}
+    .nav-link:hover,.nav-link.active{color:#f0f0f5;background:rgba(255,255,255,0.06)}
+    .nav-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+    .lang-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:.35rem;padding:.25rem .55rem;color:#9090a8;font-size:.75rem;cursor:pointer;transition:all .2s;font-family:'Rajdhani',sans-serif;font-weight:600}
+    .lang-btn.active{background:rgba(204,0,0,0.15);border-color:rgba(204,0,0,0.4);color:#cc0000}
+    .currency-sel{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:.35rem;padding:.25rem .4rem;color:#9090a8;font-size:.75rem;cursor:pointer;outline:none}
+    .currency-sel option{background:#12121a}
+    .cart-btn{position:relative;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:.4rem;padding:.45rem .65rem;color:#f0f0f5;cursor:pointer;text-decoration:none;font-size:1rem;transition:all .2s;display:flex;align-items:center}
+    .cart-btn:hover{border-color:rgba(204,0,0,0.4);color:#cc0000}
+    .cart-badge{position:absolute;top:-5px;right:-5px;background:#cc0000;color:#fff;font-size:.6rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center}
+    .cart-badge.show{display:flex}
+    .btn-nav-login{background:transparent;border:1px solid rgba(204,0,0,0.5);color:#cc0000;padding:.4rem .9rem;border-radius:.4rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;font-family:'Rajdhani',sans-serif}
+    .btn-nav-login:hover{background:rgba(204,0,0,0.1)}
+    .btn-nav-reg{background:linear-gradient(135deg,#cc0000,#8b0000);border:none;color:#fff;padding:.4rem .9rem;border-radius:.4rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;font-family:'Rajdhani',sans-serif}
+    .btn-nav-reg:hover{opacity:.9;transform:scale(1.02)}
+    .nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#cc0000,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;text-decoration:none;font-family:'Rajdhani',sans-serif;flex-shrink:0}
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;background:transparent;border:none}
+    .hamburger span{width:20px;height:2px;background:#f0f0f5;border-radius:2px;display:block;transition:all .3s}
+
+    /* HERO */
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:64px}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(204,0,0,0.15) 0%,rgba(124,58,237,0.08) 40%,transparent 70%)}
+    #particles-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    #spider-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.12;pointer-events:none}
+    .hero-content{position:relative;z-index:2;text-align:center;padding:2rem}
+    .hero-spider{width:110px;height:110px;margin:0 auto 1.2rem;filter:drop-shadow(0 0 25px rgba(204,0,0,.8));animation:floatAnim 3s ease-in-out infinite}
+    @keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .glitch-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.8rem,8vw,6.5rem);font-weight:700;color:#f0f0f5;text-transform:uppercase;letter-spacing:.08em;position:relative;line-height:1}
+    .glitch-title::before{content:attr(data-text);position:absolute;inset:0;color:#cc0000;animation:glitch1 3s infinite linear;clip-path:polygon(0 0,100% 0,100% 30%,0 30%)}
+    .glitch-title::after{content:attr(data-text);position:absolute;inset:0;color:#7c3aed;animation:glitch2 3s infinite linear;clip-path:polygon(0 70%,100% 70%,100% 100%,0 100%)}
+    @keyframes glitch1{0%,95%{transform:none;opacity:.8}96%{transform:translateX(-3px);opacity:1}97%{transform:translateX(3px)}98%{transform:none}}
+    @keyframes glitch2{0%,95%{transform:none;opacity:.8}96%{transform:translateX(3px);opacity:1}97%{transform:translateX(-2px)}98%{transform:none}}
+    .hero-sub{font-size:clamp(.95rem,2.5vw,1.3rem);color:#9090a8;margin:.8rem 0 2rem}
+    .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .btn-hero-primary{padding:.8rem 2rem;background:linear-gradient(135deg,#cc0000,#8b0000);border:none;border-radius:.6rem;color:#fff;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;letter-spacing:.05em}
+    .btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(204,0,0,.4)}
+    .btn-hero-sec{padding:.8rem 2rem;background:transparent;border:1px solid rgba(204,0,0,.5);border-radius:.6rem;color:#cc0000;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;letter-spacing:.05em}
+    .btn-hero-sec:hover{background:rgba(204,0,0,.1);transform:translateY(-2px)}
+    .scroll-ind{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:#9090a8;font-size:.7rem;opacity:.7}
+    .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,#cc0000,transparent);animation:scrollDown 1.5s ease-in-out infinite}
+    @keyframes scrollDown{0%{opacity:1;height:40px}100%{opacity:0;height:0}}
+
+    /* STATS */
+    .stats-bar{background:rgba(18,18,26,.95);border-top:1px solid rgba(204,0,0,.25);border-bottom:1px solid rgba(204,0,0,.25);padding:1.2rem 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1000px;margin:0 auto;padding:0 1.5rem;text-align:center}
+    .stat-val{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:#cc0000}
+    .stat-lbl{font-size:.75rem;color:#9090a8;text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem}
+    .online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:3px;animation:blink 2s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* SECTIONS */
+    .section{padding:4.5rem 1.5rem}
+    .sec-hdr{text-align:center;margin-bottom:2.5rem}
+    .sec-title{font-family:'Rajdhani',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:700;color:#f0f0f5}
+    .sec-title span{color:#cc0000}
+    .sec-div{width:50px;height:3px;background:linear-gradient(90deg,#cc0000,#7c3aed);margin:.8rem auto;border-radius:2px}
+    .sec-sub{color:#9090a8;font-size:.9rem}
+
+    /* DEVICE SELECTOR */
+    .device-sec{padding:4.5rem 1.5rem;background:linear-gradient(180deg,#0a0a0f 0%,#12121a 50%,#0a0a0f 100%)}
+    .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:650px;margin:2.5rem auto 0}
+    .device-card{background:rgba(18,18,26,.9);border:1px solid rgba(255,255,255,0.07);border-radius:1.2rem;padding:2.5rem 1.5rem;text-align:center;cursor:pointer;transition:all .3s;text-decoration:none;display:block;position:relative;overflow:hidden}
+    .device-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,0,0,.1),transparent);opacity:0;transition:opacity .3s}
+    .device-card:hover{transform:translateY(-6px);border-color:rgba(204,0,0,.5);box-shadow:0 16px 50px rgba(204,0,0,.18)}
+    .device-card:hover::after{opacity:1}
+    .dev-icon{font-size:3.5rem;margin-bottom:.75rem;display:block}
+    .dev-title{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:#f0f0f5;margin-bottom:.3rem}
+    .dev-sub{color:#9090a8;font-size:.85rem}
+
+    /* PRODUCTS GRID */
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.3rem;max-width:1200px;margin:0 auto}
+    .prod-card{background:rgba(18,18,26,.95);border:1px solid rgba(255,255,255,0.06);border-radius:.9rem;overflow:hidden;transition:all .3s}
+    .prod-card:hover{transform:translateY(-5px);border-color:rgba(204,0,0,.35);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(204,0,0,.15)}
+    .prod-img{position:relative;height:165px;background:#1a1a28;overflow:hidden}
+    .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .prod-card:hover .prod-img img{transform:scale(1.07)}
+    .prod-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+    .sale-badge{position:absolute;top:.6rem;left:.6rem;background:#cc0000;color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:.2rem;text-transform:uppercase;animation:pulseBadge 1.5s ease-in-out infinite}
+    @keyframes pulseBadge{0%,100%{box-shadow:0 0 0 0 rgba(204,0,0,.4)}70%{box-shadow:0 0 0 6px rgba(204,0,0,0)}}
+    .plat-badge{position:absolute;top:.6rem;right:.6rem;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);color:#9090a8;font-size:.6rem;padding:.2rem .45rem;border-radius:.2rem;border:1px solid rgba(255,255,255,.1)}
+    .prod-body{padding:.85rem}
+    .prod-title{font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:600;color:#f0f0f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.4rem}
+    .prod-price-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.5rem}
+    .price-now{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:#cc0000}
+    .price-old{font-size:.78rem;color:#9090a8;text-decoration:line-through}
+    .stars{display:flex;gap:1px;font-size:.7rem;margin-bottom:.6rem}
+    .star-f{color:#f59e0b}.star-e{color:#3a3a4a}
+    .prod-actions{display:flex;gap:.4rem;margin-top:.6rem}
+    .btn-cart{flex:1;padding:.55rem;background:linear-gradient(135deg,#cc0000,#8b0000);border:none;border-radius:.4rem;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.8rem;cursor:pointer;transition:all .2s}
+    .btn-cart:hover{opacity:.9;transform:scale(1.02)}
+    .btn-fav{padding:.55rem .7rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,.08);border-radius:.4rem;color:#9090a8;cursor:pointer;transition:all .2s;font-size:.9rem}
+    .btn-fav:hover{color:#cc0000;border-color:#cc0000}
+    .btn-view-det{padding:.55rem .7rem;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);border-radius:.4rem;color:#a855f7;cursor:pointer;font-size:.75rem;font-family:'Rajdhani',sans-serif;font-weight:600;text-decoration:none;display:flex;align-items:center;transition:all .2s}
+    .btn-view-det:hover{background:rgba(124,58,237,.22)}
+
+    /* FLASH SALES */
+    .flash-sec{padding:4rem 1.5rem;background:linear-gradient(135deg,#12121a 0%,#160f0f 100%);border-top:1px solid rgba(204,0,0,.2);border-bottom:1px solid rgba(204,0,0,.2)}
+    .flash-hdr{display:flex;align-items:center;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+    .flash-badge{background:#cc0000;color:#fff;font-weight:700;padding:.25rem .7rem;border-radius:.3rem;font-size:.8rem;animation:pulseBadge 1.5s ease-in-out infinite}
+    .countdown{display:flex;gap:.4rem;align-items:center}
+    .cd-unit{background:rgba(204,0,0,.15);border:1px solid rgba(204,0,0,.3);border-radius:.3rem;padding:.2rem .55rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:#cc0000;min-width:2.2rem;text-align:center}
+    .cd-sep{color:#cc0000;font-weight:700}
+
+    /* CATEGORIES */
+    .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:850px;margin:0 auto}
+    .cat-card{background:rgba(18,18,26,.85);border:1px solid rgba(255,255,255,0.06);border-radius:1rem;padding:1.8rem 1.2rem;text-align:center;cursor:pointer;transition:all .3s;text-decoration:none;display:block}
+    .cat-card:hover{border-color:rgba(124,58,237,.5);transform:translateY(-4px);box-shadow:0 10px 35px rgba(124,58,237,.15)}
+    .cat-icon-big{font-size:2.8rem;margin-bottom:.7rem}
+    .cat-name-big{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:#f0f0f5}
+    .cat-cnt{color:#9090a8;font-size:.82rem;margin-top:.2rem}
+
+    /* FOOTER */
+    footer{background:#080810;border-top:1px solid rgba(255,255,255,0.04);padding:3rem 1.5rem 1.2rem}
+    .footer-inner{max-width:1100px;margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+    .footer-logo-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+    .footer-site-name{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:#cc0000}
+    .footer-desc{color:#9090a8;font-size:.85rem;line-height:1.6}
+    .pay-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+    .pay-chip{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,.08);border-radius:.3rem;padding:.2rem .55rem;font-size:.7rem;color:#9090a8;font-weight:600}
+    .footer-col-title{font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;color:#f0f0f5;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.8rem}
+    .footer-col-links{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+    .footer-col-links a{color:#9090a8;text-decoration:none;font-size:.85rem;transition:color .2s}
+    .footer-col-links a:hover{color:#cc0000}
+    .footer-btm{border-top:1px solid rgba(255,255,255,0.04);padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+    .footer-copy{color:#9090a8;font-size:.8rem}
+
+    /* MODALS */
+    .modal-ovl{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+    .modal-ovl.open{opacity:1;pointer-events:all}
+    .modal-box{background:#12121a;border:1px solid rgba(255,255,255,.1);border-radius:1.2rem;padding:2.2rem;max-width:460px;width:90%;transform:scale(.92);transition:transform .3s}
+    .modal-ovl.open .modal-box{transform:scale(1)}
+    .modal-title{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:#f0f0f5;text-align:center;margin-bottom:1.2rem}
+    .modal-choices{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .modal-choice{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,.07);border-radius:.9rem;padding:1.8rem 1rem;text-align:center;cursor:pointer;transition:all .3s;text-decoration:none;display:block}
+    .modal-choice:hover{border-color:#cc0000;background:rgba(204,0,0,.08);transform:scale(1.03)}
+    .mc-icon{font-size:2.8rem;margin-bottom:.6rem}
+    .mc-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:#f0f0f5}
+
+    /* TOAST */
+    #toast-wrap{position:fixed;top:72px;right:1rem;z-index:9999;display:flex;flex-direction:column;gap:.4rem;pointer-events:none}
+    .toast{background:#12121a;border:1px solid rgba(255,255,255,.08);border-radius:.6rem;padding:.7rem 1rem;color:#f0f0f5;font-size:.85rem;min-width:220px;animation:toastIn .3s ease;pointer-events:all}
+    .toast.s{border-left:3px solid #22c55e}.toast.e{border-left:3px solid #cc0000}.toast.w{border-left:3px solid #f59e0b}.toast.i{border-left:3px solid #7c3aed}
+    @keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+
+    /* LOADING */
+    #load-ovl{position:fixed;inset:0;background:#0a0a0f;z-index:9998;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+    .load-inner{text-align:center}
+    .load-spider{filter:drop-shadow(0 0 20px #cc0000);animation:floatAnim 2s ease-in-out infinite}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr}.cat-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,10,15,.97);flex-direction:column;padding:.75rem;border-bottom:1px solid rgba(255,255,255,.05)}.nav-links.mob-open{display:flex}.hamburger{display:flex}.stats-grid{grid-template-columns:repeat(2,1fr)}.device-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}}
+    @media(max-width:480px){.nav-actions .btn-nav-login,.nav-actions .btn-nav-reg{display:none}.cat-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- LOADING SCREEN -->
+<div id="load-ovl">
+  <div class="load-inner">
+    <svg class="load-spider" width="90" height="90" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="55" rx="22" ry="18" fill="#cc0000"/>
+      <ellipse cx="50" cy="45" rx="14" ry="12" fill="#8b0000"/>
+      <circle cx="44" cy="42" r="3" fill="#ff4444"/><circle cx="56" cy="42" r="3" fill="#ff4444"/>
+      <text x="50" y="61" text-anchor="middle" font-size="14" font-weight="900" fill="white" font-family="sans-serif">8</text>
+      <line x1="28" y1="50" x2="10" y2="38" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="28" y1="55" x2="8" y2="52" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="28" y1="60" x2="10" y2="70" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="32" y1="65" x2="18" y2="80" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="90" y2="38" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="55" x2="92" y2="52" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="60" x2="90" y2="70" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="68" y1="65" x2="82" y2="80" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <p style="font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:#cc0000;margin-top:1rem;letter-spacing:.12em">SPIDER SHOP</p>
+    <p style="color:#9090a8;font-size:.82rem;margin-top:.4rem" id="load-txt">Initialisation...</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand" aria-label="SPIDER SHOP Accueil">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="55" rx="22" ry="18" fill="#cc0000"/>
+        <ellipse cx="50" cy="45" rx="14" ry="12" fill="#8b0000"/>
+        <circle cx="44" cy="42" r="2.5" fill="#ff4444"/><circle cx="56" cy="42" r="2.5" fill="#ff4444"/>
+        <text x="50" y="61" text-anchor="middle" font-size="13" font-weight="900" fill="white" font-family="sans-serif">8</text>
+        <line x1="28" y1="50" x2="10" y2="38" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="28" y1="55" x2="8" y2="52" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="28" y1="60" x2="10" y2="70" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="32" y1="65" x2="18" y2="80" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="72" y1="50" x2="90" y2="38" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="72" y1="55" x2="92" y2="52" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="72" y1="60" x2="90" y2="70" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="68" y1="65" x2="82" y2="80" stroke="#cc0000" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand-name">SPIDER SHOP</span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link active" data-i18n="nav_home">Accueil</a>
+      <a href="shop.html" class="nav-link" data-i18n="nav_shop">Boutique</a>
+      <a href="shop.html?category=pc" class="nav-link" data-i18n="nav_pc">Jeux PC</a>
+      <a href="shop.html?category=mobile" class="nav-link" data-i18n="nav_mobile">Jeux Mobile</a>
+      <a href="library.html" class="nav-link" data-i18n="nav_library">Bibliothèque</a>
+      <a href="support.html" class="nav-link" data-i18n="nav_support">Assistance</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="lang-btn active" id="lang-fr" onclick="switchLang('fr')" aria-label="Français">FR</button>
+      <button class="lang-btn" id="lang-en" onclick="switchLang('en')" aria-label="English">EN</button>
+      <select class="currency-sel" id="cur-sel" aria-label="Devise" onchange="switchCurrency(this.value)">
+        <option value="FCFA">FCFA</option>
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="GBP">GBP</option>
+      </select>
+      <a href="cart.html" class="cart-btn" id="nav-cart-btn" aria-label="Panier">
+        🛒<span class="cart-badge" id="cart-badge">0</span>
+      </a>
+      <div id="nav-auth-zone" style="display:flex;gap:.4rem;align-items:center;">
+        <a href="auth.html" class="btn-nav-login" data-i18n="nav_login">Connexion</a>
+        <a href="auth.html?mode=register" class="btn-nav-reg" data-i18n="nav_register">S'inscrire</a>
+      </div>
+      <button class="hamburger" id="ham-btn" onclick="toggleMob()" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero-sec">
+  <canvas id="spider-canvas"></canvas>
+  <div class="hero-bg"></div>
+  <div id="particles-wrap"></div>
+
+  <div class="hero-content">
+    <svg class="hero-spider" viewBox="0 0 100 100" aria-label="Spider Shop Logo" role="img">
+      <ellipse cx="50" cy="55" rx="22" ry="18" fill="#cc0000"/>
+      <ellipse cx="50" cy="45" rx="14" ry="12" fill="#8b0000"/>
+      <circle cx="44" cy="42" r="3" fill="#ff4444"/><circle cx="56" cy="42" r="3" fill="#ff4444"/>
+      <ellipse cx="50" cy="55" rx="6" ry="4" fill="rgba(0,0,0,.3)"/>
+      <text x="50" y="61" text-anchor="middle" font-size="15" font-weight="900" fill="white" font-family="sans-serif">8</text>
+      <line x1="28" y1="50" x2="8" y2="36" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="28" y1="56" x2="6" y2="53" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="29" y1="62" x2="8" y2="72" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="33" y1="67" x2="16" y2="82" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="50" x2="92" y2="36" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="56" x2="94" y2="53" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="71" y1="62" x2="92" y2="72" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+      <line x1="67" y1="67" x2="84" y2="82" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <h1 class="glitch-title" data-text="SPIDER SHOP" id="hero-title" data-i18n="hero_title">SPIDER SHOP</h1>
+    <p class="hero-sub" data-i18n="hero_subtitle" id="hero-sub">Votre univers gaming ultime</p>
+
+    <div class="hero-btns">
+      <a href="shop.html" class="btn-hero-primary" data-i18n="hero_cta" id="hero-cta1">Explorer la Boutique</a>
+      <a href="shop.html?sale=1" class="btn-hero-sec" data-i18n="hero_cta2" id="hero-cta2">Voir les Promos</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind" aria-hidden="true">
+    <span style="font-size:.7rem;letter-spacing:.1em;">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-val"><span class="online-dot"></span><span id="stat-online">—</span></div>
+      <div class="stat-lbl" data-i18n="admin_online">En ligne</div>
+    </div>
+    <div>
+      <div class="stat-val" id="stat-prods">—</div>
+      <div class="stat-lbl">Produits</div>
+    </div>
+    <div>
+      <div class="stat-val">4.8★</div>
+      <div class="stat-lbl">Note clients</div>
+    </div>
+    <div>
+      <div class="stat-val">100%</div>
+      <div class="stat-lbl">Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEVICE SELECTOR -->
+<section class="device-sec" id="device-sec">
+  <div class="sec-hdr">
+    <h2 class="sec-title" data-i18n="device_title">Que <span>cherchez-vous</span> ?</h2>
+    <div class="sec-div"></div>
+    <p class="sec-sub">Choisissez votre plateforme pour trouver vos jeux</p>
+  </div>
+  <div class="device-grid">
+    <a href="shop.html?category=pc" class="device-card" id="dev-pc" aria-label="Jeux PC">
+      <span class="dev-icon">🖥️</span>
+      <h3 class="dev-title" data-i18n="device_pc">Jeux PC</h3>
+      <p class="dev-sub">Windows · Mac · Linux</p>
+    </a>
+    <a href="shop.html?category=mobile" class="device-card" id="dev-mob" aria-label="Jeux Mobile">
+      <span class="dev-icon">📱</span>
+      <h3 class="dev-title" data-i18n="device_mobile">Jeux Mobile</h3>
+      <p class="dev-sub">Android · iOS</p>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="feat-sec" style="background:#0a0a0f;">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Jeux <span>En Vedette</span></h2>
+    <div class="sec-div"></div>
+    <p class="sec-sub">Sélection exclusive de jeux rares</p>
+  </div>
+  <div class="prod-grid" id="feat-prod-grid"></div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="shop.html" class="btn-hero-primary" style="display:inline-block;font-size:.9rem;padding:.7rem 1.8rem;">Voir tout →</a>
+  </div>
+</section>
+
+<!-- FLASH SALES -->
+<section class="flash-sec" id="flash-sec" style="display:none;">
+  <div class="flash-hdr">
+    <h2 class="sec-title" style="margin:0;">⚡ Flash <span>Sales</span></h2>
+    <span class="flash-badge">PROMO</span>
+    <div class="countdown">
+      <span class="cd-unit" id="cd-h">00</span>
+      <span class="cd-sep">:</span>
+      <span class="cd-unit" id="cd-m">00</span>
+      <span class="cd-sep">:</span>
+      <span class="cd-unit" id="cd-s">00</span>
+    </div>
+  </div>
+  <div class="sec-div" style="margin-bottom:2rem;"></div>
+  <div class="prod-grid" id="sale-prod-grid" style="max-width:1200px;margin:0 auto;"></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="background:#12121a;">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Nos <span>Catégories</span></h2>
+    <div class="sec-div"></div>
+  </div>
+  <div class="cat-grid">
+    <a href="shop.html?category=pc" class="cat-card" id="cat-pc-link">
+      <div class="cat-icon-big">🖥️</div>
+      <div class="cat-name-big" data-i18n="cat_pc">Jeux PC</div>
+      <div class="cat-cnt" id="cnt-pc">0 produits</div>
+    </a>
+    <a href="shop.html?category=mobile" class="cat-card" id="cat-mob-link">
+      <div class="cat-icon-big">📱</div>
+      <div class="cat-name-big" data-i18n="cat_mobile">Jeux Mobile</div>
+      <div class="cat-cnt" id="cnt-mob">0 produits</div>
+    </a>
+    <a href="library.html" class="cat-card" id="cat-lib-link">
+      <div class="cat-icon-big">📚</div>
+      <div class="cat-name-big" data-i18n="cat_books">Livres &amp; Docs</div>
+      <div class="cat-cnt" id="cnt-lib">0 documents</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-row">
+          <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="55" rx="22" ry="18" fill="#cc0000"/>
+            <text x="50" y="61" text-anchor="middle" font-size="14" font-weight="900" fill="white" font-family="sans-serif">8</text>
+            <line x1="28" y1="50" x2="10" y2="38" stroke="#cc0000" stroke-width="2.5"/><line x1="28" y1="55" x2="8" y2="52" stroke="#cc0000" stroke-width="2.5"/><line x1="28" y1="60" x2="10" y2="70" stroke="#cc0000" stroke-width="2.5"/><line x1="32" y1="65" x2="18" y2="80" stroke="#cc0000" stroke-width="2.5"/>
+            <line x1="72" y1="50" x2="90" y2="38" stroke="#cc0000" stroke-width="2.5"/><line x1="72" y1="55" x2="92" y2="52" stroke="#cc0000" stroke-width="2.5"/><line x1="72" y1="60" x2="90" y2="70" stroke="#cc0000" stroke-width="2.5"/><line x1="68" y1="65" x2="82" y2="80" stroke="#cc0000" stroke-width="2.5"/>
+          </svg>
+          <span class="footer-site-name">SPIDER SHOP</span>
+        </div>
+        <p class="footer-desc">Votre destination gaming ultime. Jeux PC et Mobile rares, livres, guides. Paiement mobile money et carte bancaire sécurisés.</p>
+        <div class="pay-chips">
+          <span class="pay-chip">Wave</span>
+          <span class="pay-chip">Djamo</span>
+          <span class="pay-chip">Orange Money</span>
+          <span class="pay-chip">Push</span>
+          <span class="pay-chip">💳 Visa</span>
+          <span class="pay-chip">💳 Mastercard</span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Boutique</p>
+        <ul class="footer-col-links">
+          <li><a href="shop.html?category=pc" data-i18n="cat_pc">Jeux PC</a></li>
+          <li><a href="shop.html?category=mobile" data-i18n="cat_mobile">Jeux Mobile</a></li>
+          <li><a href="shop.html?sale=1">Promotions ⚡</a></li>
+          <li><a href="library.html" data-i18n="nav_library">Bibliothèque</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Mon Compte</p>
+        <ul class="footer-col-links">
+          <li><a href="auth.html" data-i18n="nav_login">Connexion</a></li>
+          <li><a href="auth.html?mode=register" data-i18n="nav_register">S'inscrire</a></li>
+          <li><a href="profile.html" data-i18n="nav_profile">Mon Profil</a></li>
+          <li><a href="profile.html?tab=transactions">Mes commandes</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Support</p>
+        <ul class="footer-col-links">
+          <li><a href="support.html" data-i18n="nav_support">Assistance</a></li>
+          <li><a href="support.html#faq">FAQ</a></li>
+          <li><a href="#">CGU</a></li>
+          <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <span class="footer-copy" data-i18n="footer_rights">© 2024 SPIDER SHOP. Tous droits réservés.</span>
+      <div style="display:flex;gap:.4rem;">
+        <button class="lang-btn" onclick="switchLang('fr')">FR</button>
+        <button class="lang-btn" onclick="switchLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="js/security.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/db.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ─── Page Utilities ───────────────────────────────────────
+function toggleMob() {
+  const nl = document.getElementById('nav-links');
+  const btn = document.getElementById('ham-btn');
+  const open = nl.classList.toggle('mob-open');
+  btn.setAttribute('aria-expanded', open);
+}
+
+function switchLang(l) {
+  if (typeof I18n !== 'undefined') { I18n.setLang(l); }
+  else { localStorage.setItem('ss_lang', l); location.reload(); }
+}
+
+function switchCurrency(c) {
+  if (typeof Currency !== 'undefined') Currency.setCurrency(c);
+}
+
+function toast(msg, t='i') {
+  const w = document.getElementById('toast-wrap');
+  const d = document.createElement('div');
+  d.className = 'toast ' + t;
+  d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(() => d.remove(), 3500);
+}
+
+// ─── Spider Web Canvas ────────────────────────────────────
+function drawWeb() {
+  const c = document.getElementById('spider-canvas');
+  if (!c) return;
+  const r = c.parentElement.getBoundingClientRect();
+  c.width = r.width; c.height = r.height;
+  const ctx = c.getContext('2d');
+  const cx = r.width / 2, cy = r.height / 2;
+  const maxR = Math.min(cx, cy) * 0.95;
+  const rings = 9, spokes = 18;
+  ctx.strokeStyle = 'rgba(204,0,0,0.35)'; ctx.lineWidth = 0.5;
+  for (let ri = 1; ri <= rings; ri++) {
+    const rad = (ri / rings) * maxR;
+    ctx.beginPath();
+    for (let si = 0; si <= spokes; si++) {
+      const a = (si / spokes) * Math.PI * 2;
+      const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      si === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  for (let si = 0; si < spokes; si++) {
+    const a = (si / spokes) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * maxR, cy + Math.sin(a) * maxR);
+    ctx.stroke();
+  }
+}
+
+// ─── Particles ───────────────────────────────────────────
+function mkParticles() {
+  const pw = document.getElementById('particles-wrap');
+  if (!pw) return;
+  const css = '@keyframes fpUp{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:1}90%{opacity:.25}100%{transform:translateY(-100vh) scale(.5) rotate(360deg);opacity:0}}';
+  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    const sz = Math.random() * 4 + 2;
+    const col = Math.random() > .5 ? '204,0,0' : '124,58,237';
+    p.style.cssText = `position:absolute;left:${Math.random()*100}%;bottom:-10px;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(${col},${(Math.random()*.35+.1).toFixed(2)});animation:fpUp ${(Math.random()*10+8).toFixed(1)}s ${(Math.random()*6).toFixed(1)}s infinite ease-in-out;pointer-events:none`;
+    pw.appendChild(p);
+  }
+}
+
+// ─── Countdown ───────────────────────────────────────────
+function startCountdown(end) {
+  const tick = () => {
+    const d = end - Date.now();
+    if (d <= 0) return;
+    document.getElementById('cd-h').textContent = String(Math.floor(d / 3600000)).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(Math.floor((d % 60000) / 1000)).padStart(2,'0');
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+// ─── Product card ─────────────────────────────────────────
+function prodCard(p) {
+  const price = (typeof Store !== 'undefined') ? Store.getCurrentPrice(p) : p.price;
+  const sale = (typeof Store !== 'undefined') ? Store.isOnSale(p) : false;
+  const fmtPrice = (typeof Currency !== 'undefined') ? Currency.format(price) : price.toLocaleString() + ' FCFA';
+  const imgHtml = p.images && p.images[0]
+    ? `<img src="${Security ? Security.sanitizeHTML(p.images[0]) : p.images[0]}" alt="${p.titleFR||p.title}" loading="lazy" onerror="this.style.display='none'">`
+    : `<div class="prod-placeholder">🎮</div>`;
+  const stars = Array.from({length:5},(_,i) => `<span class="${i<Math.round(p.rating||4)?'star-f':'star-e'}">★</span>`).join('');
+  return `<article class="prod-card" data-id="${p.id}">
+    <div class="prod-img">
+      ${imgHtml}
+      ${sale ? `<span class="sale-badge">-${p.discountPercent}%</span>` : ''}
+      <span class="plat-badge">${p.category==='pc'?'PC':p.category==='mobile'?'Mobile':'Doc'}</span>
+    </div>
+    <div class="prod-body">
+      <div class="prod-title">${Security ? Security.sanitizeHTML(p.titleFR||p.title||'') : (p.titleFR||p.title||'')}</div>
+      <div class="prod-price-row">
+        <span class="price-now" data-price-fcfa="${price}">${fmtPrice}</span>
+        ${sale ? `<span class="price-old">${p.price.toLocaleString()} FCFA</span>` : ''}
+      </div>
+      <div class="stars">${stars}</div>
+      <div class="prod-actions">
+        <button class="btn-cart" onclick="addCart('${p.id}')">+ Panier</button>
+        <button class="btn-fav" onclick="toggleFav('${p.id}')" aria-label="Favoris">♡</button>
+        <a href="product.html?id=${p.id}" class="btn-view-det">→</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function addCart(id) {
+  if (typeof Cart !== 'undefined') { Cart.addItem(id); toast('Ajouté au panier 🛒', 's'); }
+  else toast('Connectez-vous d\'abord', 'w');
+}
+function toggleFav(id) {
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn() && typeof Store !== 'undefined') {
+    Store.addToFavorites(id); toast('Ajouté aux favoris ♡', 'i');
+  } else toast('Connectez-vous pour ajouter aux favoris', 'w');
+}
+
+// ─── MAIN INIT ────────────────────────────────────────────
+async function initPage() {
+  // Draw web & particles
+  drawWeb(); mkParticles();
+
+  try {
+    // Init DB
+    if (typeof DB !== 'undefined') await DB.init();
+
+    // Lang
+    if (typeof I18n !== 'undefined') {
+      I18n.applyToDOM();
+      const l = I18n.getLang();
+      document.getElementById('lang-fr').classList.toggle('active', l==='fr');
+      document.getElementById('lang-en').classList.toggle('active', l==='en');
+    }
+
+    // Currency
+    if (typeof Currency !== 'undefined') {
+      Currency.init();
+      document.getElementById('cur-sel').value = Currency.getCurrency();
+    }
+
+    // Auth / navbar
+    if (typeof Auth !== 'undefined') {
+      Auth.init();
+      if (Auth.isLoggedIn()) {
+        const u = Auth.getCurrentUser();
+        const init = (u.username||'U').slice(0,2).toUpperCase();
+        document.getElementById('nav-auth-zone').innerHTML = `
+          <a href="profile.html" class="nav-avatar" title="${u.username}">${init}</a>
+          ${Auth.isAdmin() ? '<a href="admin/index.html" class="btn-nav-login" style="font-size:.75rem;padding:.3rem .7rem;">⚙ Admin</a>' : ''}
+          <button onclick="Auth.logout();location.reload()" class="btn-nav-login" style="border-color:rgba(255,255,255,.15);color:#9090a8;font-size:.75rem;">↩</button>
+        `;
+      }
+    }
+
+    // Cart
+    if (typeof Cart !== 'undefined') {
+      Cart.init();
+      const cnt = Cart.getCount();
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = cnt;
+      badge.classList.toggle('show', cnt > 0);
+    }
+
+    // Products
+    if (typeof DB !== 'undefined') {
+      const prods = DB.getProducts({});
+      const featured = prods.filter(p => p.featured).slice(0,8);
+      const toShow = featured.length > 0 ? featured : prods.slice(0,6);
+      document.getElementById('feat-prod-grid').innerHTML = toShow.map(prodCard).join('') || '<p style="color:#9090a8;text-align:center;grid-column:1/-1;">Aucun produit disponible</p>';
+      document.getElementById('stat-prods').textContent = prods.length;
+
+      // Sale products
+      const now = Date.now();
+      const sales = prods.filter(p => p.discountPercent && p.discountStart && p.discountEnd && now >= new Date(p.discountStart).getTime() && now <= new Date(p.discountEnd).getTime());
+      if (sales.length) {
+        document.getElementById('flash-sec').style.display = 'block';
+        document.getElementById('sale-prod-grid').innerHTML = sales.slice(0,4).map(prodCard).join('');
+        startCountdown(Math.min(...sales.map(p => new Date(p.discountEnd).getTime())));
+      }
+
+      // Category counts
+      document.getElementById('cnt-pc').textContent = prods.filter(p=>p.category==='pc').length + ' produits';
+      document.getElementById('cnt-mob').textContent = prods.filter(p=>p.category==='mobile').length + ' produits';
+      const lib = DB.getLibraryItems ? DB.getLibraryItems() : [];
+      document.getElementById('cnt-lib').textContent = (lib?.length||0) + ' documents';
+    }
+
+    // Analytics
+    if (typeof Analytics !== 'undefined') {
+      Analytics.init();
+      document.getElementById('stat-online').textContent = Analytics.getOnlineCount();
+      setInterval(() => {
+        Analytics.heartbeat();
+        document.getElementById('stat-online').textContent = Analytics.getOnlineCount();
+      }, 30000);
+    }
+
+  } catch(e) { console.error('[SPIDER SHOP] Init error:', e); }
+
+  // Hide loader
+  const lo = document.getElementById('load-ovl');
+  if (lo) { lo.style.opacity='0'; setTimeout(()=>lo.remove(), 600); }
+}
+
+// Currency / lang events
+window.addEventListener('currencyChanged', () => {
+  if (typeof Currency !== 'undefined') Currency.updateAllPrices();
+});
+window.addEventListener('languageChanged', () => {
+  if (typeof I18n !== 'undefined') I18n.applyToDOM();
+});
+
+document.addEventListener('DOMContentLoaded', initPage);
+</script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Produits | SPIDER SHOP Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23cc0000'/><text x='50' y='65' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>8</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Dynamic Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-box">
+          <h1>Gestion du Catalogue Produits</h1>
+          <div class="page-breadcrumbs">
+            <span>Spider Shop</span> &bull; <span>Admin</span> &bull; <span style="color: var(--accent-light);">Produits & Fichiers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-pill">
+          <span class="live-indicator-dot"></span>
+          <span><strong class="live-visitor-count">38</strong> en ligne</span>
+        </div>
+        <button id="btn-open-add-product" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Ajouter un Produit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="admin-content">
+      
+      <!-- Filter and Bulk Actions Bar -->
+      <section class="filter-bar">
+        <!-- Search Box -->
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" class="form-control" placeholder="Rechercher par titre, genre, plateforme...">
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-actions">
+          <select id="filter-category" class="form-control" style="width: auto;">
+            <option value="all">Toutes Catégories</option>
+            <option value="pc">Jeux PC</option>
+            <option value="mobile">Jeux Mobile</option>
+            <option value="book">Livres & Documents</option>
+          </select>
+
+          <select id="filter-status" class="form-control" style="width: auto;">
+            <option value="all">Tous les Statuts</option>
+            <option value="available">Disponible</option>
+            <option value="unavailable">Épuisé / Masqué</option>
+          </select>
+
+          <select id="filter-sale" class="form-control" style="width: auto;">
+            <option value="all">Tous les Prix</option>
+            <option value="sale">En Promotion</option>
+            <option value="regular">Prix Normal</option>
+            <option value="free">Gratuit</option>
+          </select>
+        </div>
+
+        <!-- Bulk Action Buttons -->
+        <div id="bulk-bar" style="display: none; align-items: center; gap: 0.5rem; width: 100%; padding-top: 0.75rem; border-top: 1px dashed var(--border);">
+          <span style="font-size: 0.82rem; color: var(--accent-light); font-weight: 600;" id="bulk-count">0 produit(s) sélectionné(s)</span>
+          <div style="margin-left: auto; display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" id="btn-bulk-discount">Appliquer une Réduction</button>
+            <button class="btn btn-danger btn-sm" id="btn-bulk-delete">Supprimer la sélection</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Liste des Produits (<span id="total-products-badge">0</span>)</span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 40px;"><input type="checkbox" id="select-all-checkbox"></th>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Prix (FCFA)</th>
+                <th>Réduction</th>
+                <th>Vues</th>
+                <th>Statut</th>
+                <th>En Vedette</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: ADD / EDIT PRODUCT
+     ========================================================================== -->
+<div id="product-modal" class="modal-overlay">
+  <div class="modal-container modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title" id="product-modal-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Ajouter un Nouveau Produit</span>
+      </h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+
+    <form id="product-form">
+      <input type="hidden" id="prod-edit-id" value="">
+      
+      <div class="modal-body">
+        <!-- Title FR & EN -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Titre (Français) <span class="req">*</span></label>
+            <input type="text" id="prod-title-fr" class="form-control" placeholder="ex: Cyberpunk 2077 PC" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title (English) <span class="req">*</span></label>
+            <input type="text" id="prod-title-en" class="form-control" placeholder="ex: Cyberpunk 2077 PC" required>
+          </div>
+        </div>
+
+        <!-- Category, Genre, Platform -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Catégorie <span class="req">*</span></label>
+            <select id="prod-category" class="form-control" required>
+              <option value="pc">Jeux PC</option>
+              <option value="mobile">Jeux Mobile</option>
+              <option value="book">Livres & Documents</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Genre <span class="req">*</span></label>
+            <input type="text" id="prod-genre" class="form-control" placeholder="ex: RPG / Action / FPS" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Plateforme <span class="hint">(Windows, Steam, Android...)</span></label>
+            <input type="text" id="prod-platform" class="form-control" placeholder="ex: Windows / Steam">
+          </div>
+        </div>
+
+        <!-- Price & Discounts -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prix (FCFA) <span class="req">*</span> <span class="hint">(0 = Gratuit)</span></label>
+            <input type="number" id="prod-price" class="form-control" min="0" step="500" placeholder="25000" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Réduction (%)</label>
+            <input type="number" id="prod-discount" class="form-control" min="0" max="100" placeholder="ex: 20">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Fin Promo <span class="hint">(Optionnel)</span></label>
+            <input type="date" id="prod-discount-end" class="form-control">
+          </div>
+        </div>
+
+        <!-- Descriptions FR / EN -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Description (FR)</label>
+            <textarea id="prod-desc-fr" class="form-control" rows="3" placeholder="Présentation complète du jeu en français..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description (EN)</label>
+            <textarea id="prod-desc-en" class="form-control" rows="3" placeholder="Full game overview in English..."></textarea>
+          </div>
+        </div>
+
+        <!-- Images (Multiple URLs + Live Preview) -->
+        <div class="form-group">
+          <label class="form-label">Images du Produit <span class="hint">(URLs séparées par des virgules ou retours à la ligne)</span></label>
+          <textarea id="prod-images" class="form-control" rows="2" placeholder="https://example.com/cover.jpg, https://example.com/screenshot1.jpg"></textarea>
+          <div id="image-preview-grid" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;"></div>
+        </div>
+
+        <!-- Torrent & Download Links -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Fichier Torrent / Lien Magnet</label>
+            <input type="text" id="prod-torrent" class="form-control" placeholder="magnet:?xt=urn:btih:... ou URL .torrent">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Liens de Téléchargement Direct <span class="hint">(Label | URL)</span></label>
+            <input type="text" id="prod-download-links" class="form-control" placeholder="Serveur SPIDER | https://..., Mirror Mega | https://...">
+          </div>
+        </div>
+
+        <!-- Toggles: Status & Featured -->
+        <div class="form-row" style="align-items: center; background: var(--surface-2); padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <label class="switch">
+              <input type="checkbox" id="prod-status-toggle" checked>
+              <span class="slider"></span>
+            </label>
+            <span style="font-size: 0.85rem; font-weight: 600;">Produit Disponible en boutique</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <label class="switch">
+              <input type="checkbox" id="prod-featured-toggle">
+              <span class="slider"></span>
+            </label>
+            <span style="font-size: 0.85rem; font-weight: 600;">Mettre en vedette (Accueil / Promo)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="btn-save-product">Enregistrer le Produit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: BULK DISCOUNT
+     ========================================================================== -->
+<div id="bulk-discount-modal" class="modal-overlay">
+  <div class="modal-container modal-sm">
+    <div class="modal-header">
+      <h3 class="modal-title">Appliquer Réduction Groupée</h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Pourcentage de Réduction (%)</label>
+        <input type="number" id="bulk-discount-val" class="form-control" min="0" max="95" placeholder="ex: 25" required>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-dismiss="modal">Annuler</button>
+      <button class="btn btn-primary btn-sm" id="btn-confirm-bulk-discount">Appliquer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../js/security.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/currency.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/bot.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+
+<script>
+let selectedProductIds = new Set();
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await AdminApp.init('products');
+  renderProductsTable();
+  setupEventListeners();
+});
+
+function setupEventListeners() {
+  // Search and Filter Listeners
+  document.getElementById('search-input').addEventListener('input', renderProductsTable);
+  document.getElementById('filter-category').addEventListener('change', renderProductsTable);
+  document.getElementById('filter-status').addEventListener('change', renderProductsTable);
+  document.getElementById('filter-sale').addEventListener('change', renderProductsTable);
+
+  // Add Product Button
+  document.getElementById('btn-open-add-product').addEventListener('click', () => {
+    resetProductModal();
+    document.getElementById('product-modal-title').innerHTML = `
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Ajouter un Nouveau Produit</span>
+    `;
+    AdminApp.openModal('product-modal');
+  });
+
+  // Image Preview on Textarea input
+  document.getElementById('prod-images').addEventListener('input', (e) => {
+    updateImagePreviews(e.target.value);
+  });
+
+  // Product Form Submit
+  document.getElementById('product-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    saveProduct();
+  });
+
+  // Select All Checkbox
+  document.getElementById('select-all-checkbox').addEventListener('change', (e) => {
+    const isChecked = e.target.checked;
+    const checkboxes = document.querySelectorAll('.prod-row-checkbox');
+    checkboxes.forEach(cb => {
+      cb.checked = isChecked;
+      if (isChecked) selectedProductIds.add(cb.value);
+      else selectedProductIds.delete(cb.value);
+    });
+    updateBulkBar();
+  });
+
+  // Bulk Delete
+  document.getElementById('btn-bulk-delete').addEventListener('click', () => {
+    if (selectedProductIds.size === 0) return;
+    AdminApp.confirmAction(
+      'Suppression Groupée',
+      `Voulez-vous vraiment supprimer définitivement ${selectedProductIds.size} produit(s) ?`,
+      () => {
+        let products = AdminApp.getProducts();
+        products = products.filter(p => !selectedProductIds.has(p.id));
+        AdminApp.saveProducts(products);
+        AdminApp.addAdminLog(`Suppression groupée de ${selectedProductIds.size} produits`);
+        AdminApp.showToast(`${selectedProductIds.size} produit(s) supprimé(s).`, 'success');
+        selectedProductIds.clear();
+        document.getElementById('select-all-checkbox').checked = false;
+        updateBulkBar();
+        renderProductsTable();
+      }
+    );
+  });
+
+  // Bulk Discount
+  document.getElementById('btn-bulk-discount').addEventListener('click', () => {
+    if (selectedProductIds.size === 0) return;
+    AdminApp.openModal('bulk-discount-modal');
+  });
+
+  document.getElementById('btn-confirm-bulk-discount').addEventListener('click', () => {
+    const discount = parseInt(document.getElementById('bulk-discount-val').value, 10);
+    if (isNaN(discount) || discount < 0 || discount > 95) {
+      alert('Veuillez entrer un pourcentage valide entre 0 et 95%');
+      return;
+    }
+    const products = AdminApp.getProducts();
+    products.forEach(p => {
+      if (selectedProductIds.has(p.id)) {
+        p.discount = discount;
+      }
+    });
+    AdminApp.saveProducts(products);
+    AdminApp.addAdminLog(`Application d'une réduction de ${discount}% sur ${selectedProductIds.size} produits`);
+    AdminApp.showToast(`Réduction de ${discount}% appliquée !`, 'success');
+    AdminApp.closeModal('bulk-discount-modal');
+    renderProductsTable();
+  });
+}
+
+function updateBulkBar() {
+  const bulkBar = document.getElementById('bulk-bar');
+  const countEl = document.getElementById('bulk-count');
+  if (selectedProductIds.size > 0) {
+    bulkBar.style.display = 'flex';
+    countEl.textContent = `${selectedProductIds.size} produit(s) sélectionné(s)`;
+  } else {
+    bulkBar.style.display = 'none';
+  }
+}
+
+function renderProductsTable() {
+  const products = AdminApp.getProducts();
+  const search = document.getElementById('search-input').value.toLowerCase().trim();
+  const catFilter = document.getElementById('filter-category').value;
+  const statusFilter = document.getElementById('filter-status').value;
+  const saleFilter = document.getElementById('filter-sale').value;
+
+  const filtered = products.filter(p => {
+    // Search
+    const matchSearch = !search || 
+      (p.title || '').toLowerCase().includes(search) ||
+      (p.genre || '').toLowerCase().includes(search) ||
+      (p.platform || '').toLowerCase().includes(search);
+
+    // Category
+    const matchCat = catFilter === 'all' || p.category === catFilter;
+
+    // Status
+    const matchStatus = statusFilter === 'all' || p.status === statusFilter;
+
+    // Sale
+    let matchSale = true;
+    if (saleFilter === 'sale') matchSale = Number(p.discount) > 0;
+    else if (saleFilter === 'regular') matchSale = Number(p.discount) === 0 && Number(p.price) > 0;
+    else if (saleFilter === 'free') matchSale = Number(p.price) === 0;
+
+    return matchSearch && matchCat && matchStatus && matchSale;
+  });
+
+  document.getElementById('total-products-badge').textContent = filtered.length;
+
+  const tbody = document.getElementById('products-tbody');
+  tbody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 3rem;">Aucun produit trouvé avec ces critères.</td></tr>';
+    return;
+  }
+
+  filtered.forEach(p => {
+    const isChecked = selectedProductIds.has(p.id);
+    const thumb = (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=150&q=80';
+    
+    let catBadge = 'Jeux PC';
+    if (p.category === 'mobile') catBadge = 'Jeux Mobile';
+    else if (p.category === 'book') catBadge = 'Livre / Doc';
+
+    const hasDiscount = Number(p.discount) > 0;
+    const discountedPrice = hasDiscount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="checkbox" class="prod-row-checkbox" value="${p.id}" ${isChecked ? 'checked' : ''}></td>
+      <td>
+        <div class="table-product-cell">
+          <img src="${thumb}" alt="${p.title}" class="table-thumb" onerror="this.src='https://via.placeholder.com/44x44/1a1a28/ffffff?text=SPIDER'">
+          <div>
+            <div class="table-product-title">${p.title}</div>
+            <div class="table-product-sub">${p.platform || 'Multiplateforme'} &bull; ${p.genre || ''}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="badge badge-category">${catBadge}</span></td>
+      <td>
+        ${hasDiscount ? `
+          <strong style="color: #34d399;">${AdminApp.formatFCFA(discountedPrice)}</strong>
+          <div style="font-size: 0.72rem; text-decoration: line-through; color: var(--text-dim);">${AdminApp.formatFCFA(p.price)}</div>
+        ` : `
+          <strong>${p.price === 0 ? 'GRATUIT' : AdminApp.formatFCFA(p.price)}</strong>
+        `}
+      </td>
+      <td>
+        ${hasDiscount ? `
+          <span class="badge" style="background: rgba(204, 0, 0, 0.2); color: #ff6b6b; border: 1px solid rgba(204, 0, 0, 0.4); font-weight:700;">-${p.discount}%</span>
+        ` : '<span style="color: var(--text-dim); font-size: 0.8rem;">—</span>'}
+      </td>
+      <td><span style="font-weight: 600;">${p.views || 0}</span></td>
+      <td>
+        <span class="badge ${p.status === 'available' ? 'badge-confirmed' : 'badge-rejected'}">
+          ${p.status === 'available' ? 'Disponible' : 'Épuisé'}
+        </span>
+      </td>
+      <td style="text-align: center;">
+        ${p.featured ? '<span style="color: #fbbf24; font-size: 1.1rem;" title="En vedette">★</span>' : '<span style="color: var(--text-dim);">—</span>'}
+      </td>
+      <td style="text-align: right;">
+        <div class="table-actions" style="justify-content: flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="toggleDiscountPrompt('${p.id}')" title="Modifier la remise">🏷️ Promo</button>
+          <button class="btn btn-secondary btn-sm" onclick="editProduct('${p.id}')" title="Modifier">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')" title="Supprimer">🗑️</button>
+        </div>
+      </td>
+    `;
+
+    // Row checkbox listener
+    const rowCb = tr.querySelector('.prod-row-checkbox');
+    rowCb.addEventListener('change', (e) => {
+      if (e.target.checked) selectedProductIds.add(p.id);
+      else selectedProductIds.delete(p.id);
+      updateBulkBar();
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function updateImagePreviews(text) {
+  const container = document.getElementById('image-preview-grid');
+  container.innerHTML = '';
+  const urls = text.split(/[,\n]/).map(u => u.trim()).filter(Boolean);
+  urls.forEach(url => {
+    const img = document.createElement('img');
+    img.src = url;
+    img.style.width = '60px';
+    img.style.height = '60px';
+    img.style.objectFit = 'cover';
+    img.style.borderRadius = '6px';
+    img.style.border = '1px solid var(--border)';
+    img.onerror = () => { img.style.display = 'none'; };
+    container.appendChild(img);
+  });
+}
+
+function resetProductModal() {
+  document.getElementById('prod-edit-id').value = '';
+  document.getElementById('prod-title-fr').value = '';
+  document.getElementById('prod-title-en').value = '';
+  document.getElementById('prod-category').value = 'pc';
+  document.getElementById('prod-genre').value = '';
+  document.getElementById('prod-platform').value = 'Windows';
+  document.getElementById('prod-price').value = '';
+  document.getElementById('prod-discount').value = '';
+  document.getElementById('prod-discount-end').value = '';
+  document.getElementById('prod-desc-fr').value = '';
+  document.getElementById('prod-desc-en').value = '';
+  document.getElementById('prod-images').value = '';
+  document.getElementById('prod-torrent').value = '';
+  document.getElementById('prod-download-links').value = '';
+  document.getElementById('prod-status-toggle').checked = true;
+  document.getElementById('prod-featured-toggle').checked = false;
+  document.getElementById('image-preview-grid').innerHTML = '';
+}
+
+function editProduct(id) {
+  const products = AdminApp.getProducts();
+  const p = products.find(prod => prod.id === id);
+  if (!p) return;
+
+  document.getElementById('product-modal-title').innerHTML = `
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>Modifier le Produit (${p.title})</span>
+  `;
+
+  document.getElementById('prod-edit-id').value = p.id;
+  document.getElementById('prod-title-fr').value = p.title_fr || p.title || '';
+  document.getElementById('prod-title-en').value = p.title_en || p.title || '';
+  document.getElementById('prod-category').value = p.category || 'pc';
+  document.getElementById('prod-genre').value = p.genre || '';
+  document.getElementById('prod-platform').value = p.platform || '';
+  document.getElementById('prod-price').value = p.price ?? 0;
+  document.getElementById('prod-discount').value = p.discount || '';
+  document.getElementById('prod-discount-end').value = p.discountEnd || '';
+  document.getElementById('prod-desc-fr').value = p.desc_fr || '';
+  document.getElementById('prod-desc-en').value = p.desc_en || '';
+  
+  const images = (p.images || []).join(', ');
+  document.getElementById('prod-images').value = images;
+  updateImagePreviews(images);
+
+  document.getElementById('prod-torrent').value = p.torrent || '';
+  
+  const links = (p.downloadLinks || []).map(l => `${l.label} | ${l.url}`).join(', ');
+  document.getElementById('prod-download-links').value = links;
+
+  document.getElementById('prod-status-toggle').checked = p.status === 'available';
+  document.getElementById('prod-featured-toggle').checked = !!p.featured;
+
+  AdminApp.openModal('product-modal');
+}
+
+function saveProduct() {
+  const editId = document.getElementById('prod-edit-id').value;
+  const products = AdminApp.getProducts();
+
+  const titleFr = document.getElementById('prod-title-fr').value.trim();
+  const titleEn = document.getElementById('prod-title-en').value.trim();
+  const category = document.getElementById('prod-category').value;
+  const genre = document.getElementById('prod-genre').value.trim();
+  const platform = document.getElementById('prod-platform').value.trim();
+  const price = parseInt(document.getElementById('prod-price').value, 10) || 0;
+  const discount = parseInt(document.getElementById('prod-discount').value, 10) || 0;
+  const discountEnd = document.getElementById('prod-discount-end').value;
+  const descFr = document.getElementById('prod-desc-fr').value.trim();
+  const descEn = document.getElementById('prod-desc-en').value.trim();
+  const imagesRaw = document.getElementById('prod-images').value;
+  const images = imagesRaw.split(/[,\n]/).map(u => u.trim()).filter(Boolean);
+  const torrent = document.getElementById('prod-torrent').value.trim();
+  
+  const linksRaw = document.getElementById('prod-download-links').value;
+  const downloadLinks = linksRaw.split(',').map(item => {
+    const parts = item.split('|');
+    return {
+      label: (parts[0] || 'Lien').trim(),
+      url: (parts[1] || '#').trim()
+    };
+  }).filter(l => l.label);
+
+  const status = document.getElementById('prod-status-toggle').checked ? 'available' : 'unavailable';
+  const featured = document.getElementById('prod-featured-toggle').checked;
+
+  if (editId) {
+    // Update existing
+    const idx = products.findIndex(p => p.id === editId);
+    if (idx !== -1) {
+      products[idx] = {
+        ...products[idx],
+        title: titleFr,
+        title_fr: titleFr,
+        title_en: titleEn,
+        category,
+        genre,
+        platform,
+        price,
+        discount,
+        discountEnd,
+        desc_fr: descFr,
+        desc_en: descEn,
+        images: images.length > 0 ? images : products[idx].images,
+        torrent,
+        downloadLinks,
+        status,
+        featured
+      };
+      AdminApp.addAdminLog(`Mise à jour du produit ${titleFr}`);
+      AdminApp.showToast(`Produit ${titleFr} mis à jour avec succès !`, 'success');
+    }
+  } else {
+    // Add new
+    const newProduct = {
+      id: 'prod_' + Date.now(),
+      title: titleFr,
+      title_fr: titleFr,
+      title_en: titleEn,
+      category,
+      genre,
+      platform,
+      price,
+      discount,
+      discountEnd,
+      desc_fr: descFr,
+      desc_en: descEn,
+      images: images.length > 0 ? images : ['https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80'],
+      torrent,
+      downloadLinks,
+      status,
+      featured,
+      views: 0,
+      sales: 0
+    };
+    products.unshift(newProduct);
+    AdminApp.addAdminLog(`Création du nouveau produit ${titleFr}`);
+    AdminApp.showToast(`Produit ${titleFr} ajouté au catalogue !`, 'success');
+  }
+
+  AdminApp.saveProducts(products);
+  AdminApp.closeModal('product-modal');
+  renderProductsTable();
+}
+
+function deleteProduct(id) {
+  const products = AdminApp.getProducts();
+  const p = products.find(prod => prod.id === id);
+  if (!p) return;
+
+  AdminApp.confirmAction(
+    'Supprimer le Produit',
+    `Voulez-vous vraiment supprimer "${p.title}" du catalogue ? Cette action est irréversible.`,
+    () => {
+      const remaining = products.filter(prod => prod.id !== id);
+      AdminApp.saveProducts(remaining);
+      selectedProductIds.delete(id);
+      AdminApp.addAdminLog(`Suppression du produit ${p.title}`);
+      AdminApp.showToast(`Produit ${p.title} supprimé.`, 'error');
+      renderProductsTable();
+    }
+  );
+}
+
+function toggleDiscountPrompt(id) {
+  const products = AdminApp.getProducts();
+  const p = products.find(prod => prod.id === id);
+  if (!p) return;
+
+  const currentDiscount = p.discount || 0;
+  const newDiscountStr = prompt(`Définir le pourcentage de réduction pour "${p.title}" (actuellement: ${currentDiscount}%):`, currentDiscount);
+  if (newDiscountStr !== null) {
+    const disc = parseInt(newDiscountStr, 10);
+    if (!isNaN(disc) && disc >= 0 && disc <= 95) {
+      p.discount = disc;
+      AdminApp.saveProducts(products);
+      AdminApp.addAdminLog(`Remise de ${disc}% configurée pour ${p.title}`);
+      AdminApp.showToast(`Réduction de ${disc}% enregistrée pour ${p.title}`, 'success');
+      renderProductsTable();
+    } else {
+      alert('Valeur de réduction invalide.');
+    }
+  }
+}
+</script>
+
+</body>
+</html>

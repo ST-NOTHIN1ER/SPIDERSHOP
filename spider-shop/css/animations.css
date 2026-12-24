@@ -1,0 +1,590 @@
+/* ==========================================================================
+   SPIDER SHOP - ANIMATIONS & DYNAMIC MOTION SYSTEM
+   Dark Gaming E-Commerce Theme
+   Version: 1.0.0
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SPIDER WEB SVG DRAWING ANIMATION
+   -------------------------------------------------------------------------- */
+@keyframes webDraw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+}
+
+.anim-web-draw path,
+.anim-web-draw line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: webDraw 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   2. SPIDER CRAWL & DROP ANIMATION
+   -------------------------------------------------------------------------- */
+@keyframes spiderCrawl {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-8px) rotate(-6deg);
+  }
+  40% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+  60% {
+    transform: translateY(-24px) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.anim-spider-crawl {
+  animation: spiderCrawl 3.5s ease-in-out infinite;
+}
+
+@keyframes spiderDrop {
+  0% {
+    transform: translateY(-120%) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(12px) scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-6px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.anim-spider-drop {
+  animation: spiderDrop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   3. FLOATING PARTICLES (MULTIPLE KEYFRAMES)
+   -------------------------------------------------------------------------- */
+@keyframes floatParticle1 {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -50px) rotate(45deg);
+  }
+  66% {
+    transform: translate(-25px, -30px) rotate(-30deg);
+  }
+}
+
+@keyframes floatParticle2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-45px, -70px) scale(1.2);
+  }
+}
+
+@keyframes floatParticle3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(-20px, 40px) scale(0.9) rotate(15deg);
+  }
+  75% {
+    transform: translate(40px, -20px) scale(1.1) rotate(-15deg);
+  }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0.35;
+  filter: blur(1px);
+}
+
+.particle-1 {
+  animation: floatParticle1 8s ease-in-out infinite;
+}
+
+.particle-2 {
+  animation: floatParticle2 12s ease-in-out infinite;
+}
+
+.particle-3 {
+  animation: floatParticle3 10s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. GLITCH TEXT EFFECT
+   -------------------------------------------------------------------------- */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip: rect(0, 0, 0, 0);
+}
+
+.glitch-text:hover::before {
+  left: -2px;
+  text-shadow: 2px 0 var(--color-primary);
+  animation: glitch-anim-1 1s infinite linear alternate-reverse;
+}
+
+.glitch-text:hover::after {
+  left: 2px;
+  text-shadow: -2px 0 var(--color-accent-light);
+  animation: glitch-anim-2 1.2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(10px, 9999px, 44px, 0); }
+  20% { clip: rect(60px, 9999px, 85px, 0); }
+  40% { clip: rect(20px, 9999px, 50px, 0); }
+  60% { clip: rect(80px, 9999px, 120px, 0); }
+  80% { clip: rect(35px, 9999px, 65px, 0); }
+  100% { clip: rect(5px, 9999px, 90px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(50px, 9999px, 80px, 0); }
+  25% { clip: rect(15px, 9999px, 40px, 0); }
+  50% { clip: rect(70px, 9999px, 105px, 0); }
+  75% { clip: rect(30px, 9999px, 60px, 0); }
+  100% { clip: rect(90px, 9999px, 130px, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   5. NEON PULSE GLOW
+   -------------------------------------------------------------------------- */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(204, 0, 0, 0.4), 0 0 20px rgba(204, 0, 0, 0.2);
+    border-color: rgba(204, 0, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(204, 0, 0, 0.8), 0 0 45px rgba(204, 0, 0, 0.4);
+    border-color: rgba(255, 30, 30, 1);
+  }
+}
+
+.anim-neon-pulse {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes purplePulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+  }
+}
+
+.anim-purple-pulse {
+  animation: purplePulse 2.5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   6. CARD HOVER LIFT
+   -------------------------------------------------------------------------- */
+.anim-hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-hover-lift:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 25px rgba(204, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   7. SHIMMER EFFECT (SKELETON LOADERS)
+   -------------------------------------------------------------------------- */
+@keyframes shimmerWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmerWave 1.6s infinite ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   8. TYPEWRITER EFFECT
+   -------------------------------------------------------------------------- */
+@keyframes blinkCaret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--color-primary); }
+}
+
+.typewriter {
+  border-right: 2px solid var(--color-primary);
+  white-space: nowrap;
+  animation: blinkCaret 0.75s step-end infinite;
+}
+
+/* --------------------------------------------------------------------------
+   9. FADE ANIMATIONS (UP, DOWN, LEFT, RIGHT)
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.fade-in-down { animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.fade-in-left { animation: fadeInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.fade-in-right { animation: fadeInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* --------------------------------------------------------------------------
+   10. SCALE IN POPUP
+   -------------------------------------------------------------------------- */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   11. SLIDE IN FROM SIDES
+   -------------------------------------------------------------------------- */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.slide-in-left { animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-in-right { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* --------------------------------------------------------------------------
+   12. RIPPLE EFFECT ON CLICK
+   -------------------------------------------------------------------------- */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: rippleAnimation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnimation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. BACKGROUND GRADIENT SHIFT
+   -------------------------------------------------------------------------- */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.anim-gradient-shift {
+  background: linear-gradient(-45deg, #0a0a0f, #1a0815, #150a24, #0d0d1a);
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease infinite;
+}
+
+/* --------------------------------------------------------------------------
+   14. CURSOR TRAIL ANIMATION
+   -------------------------------------------------------------------------- */
+.spider-cursor-trail {
+  position: fixed;
+  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary-glow-strong);
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  animation: cursorFade 0.6s forwards ease-out;
+}
+
+@keyframes cursorFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. LOADING SPINNER ROTATION & RADAR SWEEP
+   -------------------------------------------------------------------------- */
+@keyframes spinRotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes radarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.anim-spin {
+  animation: spinRotation 1s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   16. PRICE NUMBER FLIP ANIMATION
+   -------------------------------------------------------------------------- */
+@keyframes priceFlip {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.price-flip {
+  display: inline-block;
+  animation: priceFlip 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   17. STAGGERED LIST ITEM ENTRANCE
+   -------------------------------------------------------------------------- */
+.stagger-item {
+  opacity: 0;
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.1s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.3s; }
+.delay-7 { animation-delay: 0.35s; }
+.delay-8 { animation-delay: 0.4s; }
+.delay-9 { animation-delay: 0.45s; }
+.delay-10 { animation-delay: 0.5s; }
+
+/* --------------------------------------------------------------------------
+   18. BUTTON PRESS ANIMATION
+   -------------------------------------------------------------------------- */
+.anim-press {
+  transition: transform 0.1s ease;
+}
+
+.anim-press:active {
+  transform: scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   19. SUCCESS CHECKMARK DRAW ANIMATION
+   -------------------------------------------------------------------------- */
+@keyframes checkmarkCircle {
+  0% { stroke-dashoffset: 166; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes checkmarkCheck {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke: var(--color-success);
+  fill: none;
+  animation: checkmarkCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-width: 3;
+  stroke: var(--color-success);
+  fill: none;
+  animation: checkmarkCheck 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+/* --------------------------------------------------------------------------
+   20. ERROR SHAKE ANIMATION
+   -------------------------------------------------------------------------- */
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.shake-error {
+  animation: shakeError 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* --------------------------------------------------------------------------
+   21. TOAST NOTIFICATION SLIDE
+   -------------------------------------------------------------------------- */
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
+.toast-slide-in {
+  animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-slide-out {
+  animation: toastSlideOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+   22. BANNER & CAROUSEL TRANSITIONS
+   -------------------------------------------------------------------------- */
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08) translate(-1%, -1%); }
+  100% { transform: scale(1); }
+}
+
+.anim-ken-burns {
+  animation: kenBurns 20s infinite alternate ease-in-out;
+}

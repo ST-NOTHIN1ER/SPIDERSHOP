@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | SPIDER SHOP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23cc0000'/><text x='50' y='65' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>8</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Dynamic Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-box">
+          <h1>Tableau de Bord</h1>
+          <div class="page-breadcrumbs">
+            <span>Spider Shop</span> &bull; <span>Administration</span> &bull; <span style="color: var(--accent-light);">Vue Globale</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Live Visitor Counter -->
+        <div class="live-pill">
+          <span class="live-indicator-dot"></span>
+          <span><strong class="live-visitor-count">38</strong> en ligne</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <div style="position: relative;">
+          <button id="notif-btn" class="notif-btn" title="Notifications">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-count" id="notif-count">2</span>
+          </button>
+          
+          <div id="notif-dropdown" class="notif-dropdown">
+            <div class="notif-header">
+              <span>Notifications Récentes</span>
+              <span style="font-size: 0.7rem; color: var(--accent-light); cursor: pointer;" onclick="document.getElementById('notif-count').style.display='none'">Tout marquer lu</span>
+            </div>
+            <div class="notif-list">
+              <div class="notif-item unread">
+                <div>💳</div>
+                <div>
+                  <strong>Nouvelle commande Wave reçue</strong>
+                  <p>Commande #ORD-84920 en attente de validation</p>
+                  <span style="font-size: 0.65rem; color: var(--text-dim);">Il y a 35 min</span>
+                </div>
+              </div>
+              <div class="notif-item unread">
+                <div>💬</div>
+                <div>
+                  <strong>Nouveau message ticket support</strong>
+                  <p>ShadowNinja99 a répondu au ticket #TCK-501</p>
+                  <span style="font-size: 0.65rem; color: var(--text-dim);">Il y a 30 min</span>
+                </div>
+              </div>
+              <div class="notif-item">
+                <div>⚡</div>
+                <div>
+                  <strong>Pic d'affluence détecté</strong>
+                  <p>+42 visiteurs simultanés sur la section PC Games</p>
+                  <span style="font-size: 0.65rem; color: var(--text-dim);">Il y a 2 heures</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="admin-content">
+      
+      <!-- 1. Stats Row -->
+      <section class="stats-grid">
+        <!-- Products Stat -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Catalogue Total</span>
+            <div class="stat-icon purple">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-products-count">--</div>
+          <div class="stat-subtext">
+            <span class="stat-badge positive">+2</span> cette semaine
+          </div>
+        </div>
+
+        <!-- Orders Today -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Commandes Aujourd'hui</span>
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-orders-today">--</div>
+          <div class="stat-subtext">
+            <span class="stat-badge positive">+18%</span> vs hier
+          </div>
+        </div>
+
+        <!-- Total Revenue -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Chiffre d'Affaires</span>
+            <div class="stat-icon red">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-revenue" style="font-size: 1.65rem;">--</div>
+          <div class="stat-subtext">
+            <span style="color: var(--text-dim);">Paiements confirmés (FCFA)</span>
+          </div>
+        </div>
+
+        <!-- Pending Orders -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">En Attente Validation</span>
+            <div class="stat-icon amber">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-pending-orders" style="color: #fbbf24;">--</div>
+          <div class="stat-subtext">
+            <span class="stat-badge negative" id="stat-pending-alert">Action requise</span>
+          </div>
+        </div>
+
+        <!-- Live Online Visitors -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Visiteurs En Ligne</span>
+            <div class="stat-icon green">
+              <span class="live-indicator-dot" style="width: 12px; height: 12px;"></span>
+            </div>
+          </div>
+          <div class="stat-value live-visitor-count" style="color: #34d399;">38</div>
+          <div class="stat-subtext">
+            <span style="color: var(--text-dim);">Mise à jour toutes les 30s</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Charts Section -->
+      <section class="charts-grid">
+        <!-- Sales Over Last 7 Days (Canvas Bar Chart) -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                <span>Ventes des 7 Derniers Jours (FCFA)</span>
+              </div>
+              <div class="panel-subtitle">Performance commerciale quotidienne</div>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--accent-light); font-weight: 600;">
+              Total Semaine: <span id="week-sales-total">-- FCFA</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart-container">
+              <canvas id="salesBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue by Payment Method (Canvas Donut/Pie Chart) -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                <span>Moyens de Paiement</span>
+              </div>
+              <div class="panel-subtitle">Part de chiffre d'affaires</div>
+            </div>
+          </div>
+          <div class="panel-body" style="display: flex; flex-direction: column; align-items: center;">
+            <div class="chart-container" style="height: 180px;">
+              <canvas id="paymentPieChart"></canvas>
+            </div>
+            <div class="chart-legend" id="payment-legend">
+              <div class="legend-item"><span class="legend-color" style="background:#00d2ff;"></span> Wave (45%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#ff7900;"></span> OM (25%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#7c3aed;"></span> Djamo (15%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#cc0000;"></span> Push (10%)</div>
+              <div class="legend-item"><span class="legend-color" style="background:#10b981;"></span> Carte (5%)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Top Products + Live Activity -->
+      <section style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem;">
+        <!-- Top 5 Most Viewed Products -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Top 5 Articles les Plus Consultés</span>
+              </div>
+              <div class="panel-subtitle">Attractivité et tendances en direct</div>
+            </div>
+            <a href="products.html" class="btn btn-secondary btn-sm">Voir tout</a>
+          </div>
+          <div class="panel-body" id="top-products-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Live Activity Feed -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Flux d'Activité en Direct</span>
+              </div>
+              <div class="panel-subtitle">Actions en temps réel</div>
+            </div>
+            <span class="live-pill" style="font-size: 0.7rem; padding: 0.2rem 0.6rem;">LIVE</span>
+          </div>
+          <div class="panel-body">
+            <div class="activity-feed" id="live-activity-feed">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Recent Orders Table with Validate / Reject Actions -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>Dernières Commandes Clients</span>
+            </div>
+            <div class="panel-subtitle">Gestion et validation des transactions</div>
+          </div>
+          <a href="orders.html" class="btn btn-secondary btn-sm">Toutes les commandes</a>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Réf. Commande</th>
+                <th>Client</th>
+                <th>Articles</th>
+                <th>Montant</th>
+                <th>Moyen</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Recent Support Tickets Preview -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Aperçu des Tickets Support</span>
+            </div>
+            <div class="panel-subtitle">Demandes d'assistance en attente de réponse</div>
+          </div>
+          <a href="support.html" class="btn btn-secondary btn-sm">Espace Support</a>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Objet / Préoccupations</th>
+                <th>Statut</th>
+                <th>Assigné à</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tickets-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../js/security.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/currency.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/bot.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await AdminApp.init('dashboard');
+  loadDashboardData();
+  window.addEventListener('resize', () => {
+    drawCharts();
+  });
+});
+
+function loadDashboardData() {
+  const products = AdminApp.getProducts();
+  const orders = AdminApp.getOrders();
+  const tickets = AdminApp.getTickets();
+
+  // 1. Stat Counts
+  document.getElementById('stat-products-count').textContent = products.length;
+  
+  // Confirmed orders and today's orders
+  const confirmedOrders = orders.filter(o => o.status === 'confirmed');
+  const pendingOrders = orders.filter(o => o.status === 'pending');
+  
+  document.getElementById('stat-orders-today').textContent = orders.length;
+  document.getElementById('stat-pending-orders').textContent = pendingOrders.length;
+  
+  const totalRevenue = confirmedOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+  document.getElementById('stat-revenue').textContent = AdminApp.formatFCFA(totalRevenue);
+
+  // 2. Render Recent Orders
+  const ordersTbody = document.getElementById('recent-orders-tbody');
+  ordersTbody.innerHTML = '';
+
+  if (orders.length === 0) {
+    ordersTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 2rem;">Aucune commande pour le moment.</td></tr>';
+  } else {
+    orders.slice(0, 5).forEach(order => {
+      let badgeClass = 'badge-pending';
+      let badgeText = 'En attente';
+      if (order.status === 'confirmed') {
+        badgeClass = 'badge-confirmed';
+        badgeText = 'Confirmé';
+      } else if (order.status === 'rejected') {
+        badgeClass = 'badge-rejected';
+        badgeText = 'Rejeté';
+      }
+
+      const itemsSummary = (order.items || []).map(i => `${i.title} (x${i.quantity})`).join(', ') || '1 produit';
+      const orderDate = new Date(order.date).toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong style="color: var(--accent-light);">${order.id}</strong></td>
+        <td>
+          <div style="font-weight: 600;">${order.username || 'Client'}</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted);">${order.phone || ''}</div>
+        </td>
+        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${itemsSummary}">${itemsSummary}</td>
+        <td><strong>${AdminApp.formatFCFA(order.total)}</strong></td>
+        <td><span class="badge badge-category">${order.method || 'Paiement'}</span></td>
+        <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+        <td style="font-size: 0.78rem; color: var(--text-muted);">${orderDate}</td>
+        <td style="text-align: right;">
+          <div class="table-actions" style="justify-content: flex-end;">
+            ${order.status === 'pending' ? `
+              <button class="btn btn-success btn-sm" onclick="validateOrder('${order.id}')" title="Valider le paiement">Valider</button>
+              <button class="btn btn-danger btn-sm" onclick="rejectOrder('${order.id}')" title="Rejeter">Rejeter</button>
+            ` : `
+              <a href="orders.html" class="btn btn-secondary btn-sm">Détails</a>
+            `}
+          </div>
+        </td>
+      `;
+      ordersTbody.appendChild(tr);
+    });
+  }
+
+  // 3. Render Top Products Horizontal Bars
+  const topProducts = [...products].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+  AdminApp.drawHorizontalBars('top-products-container', topProducts.map(p => ({
+    label: p.title,
+    value: p.views || 100,
+    valueText: `${p.views || 0} vues`
+  })));
+
+  // 4. Render Live Activity Feed
+  const feedEl = document.getElementById('live-activity-feed');
+  const activityData = [
+    { icon: '🛒', text: 'Nouvelle commande <strong>#ORD-84920</strong> reçue via Wave de <em>ShadowNinja99</em>', time: 'Il y a 35 min' },
+    { icon: '👁️', text: '14 utilisateurs consultent actuellement <strong>Cyberpunk 2077</strong>', time: 'Il y a 4 min' },
+    { icon: '💬', text: 'Nouveau ticket créé: <em>Validation paiement Wave</em>', time: 'Il y a 30 min' },
+    { icon: '📥', text: 'Téléchargement torrent initié pour <strong>Elden Ring</strong>', time: 'Il y a 12 min' },
+    { icon: '👤', text: 'Nouvelle inscription client: <strong>GamerPro_225</strong>', time: 'Il y a 48 min' }
+  ];
+  feedEl.innerHTML = activityData.map(a => `
+    <div class="activity-item">
+      <div class="activity-icon">${a.icon}</div>
+      <div class="activity-content">
+        <div class="activity-text">${a.text}</div>
+        <div class="activity-time">${a.time}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // 5. Render Recent Support Tickets
+  const ticketsTbody = document.getElementById('recent-tickets-tbody');
+  ticketsTbody.innerHTML = '';
+  tickets.slice(0, 3).forEach(t => {
+    let bClass = t.status === 'resolved' ? 'badge-confirmed' : (t.status === 'in_progress' ? 'badge-progress' : 'badge-pending');
+    let bText = t.status === 'resolved' ? 'Résolu' : (t.status === 'in_progress' ? 'En cours' : 'Nouveau');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong style="color: var(--accent-light);">${t.id}</strong></td>
+      <td><strong>${t.username}</strong></td>
+      <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${t.subject}</td>
+      <td><span class="badge ${bClass}">${bText}</span></td>
+      <td><span style="font-size: 0.8rem; color: var(--text-muted);">${t.assignedTo || 'Non assigné'}</span></td>
+      <td style="text-align: right;"><a href="support.html" class="btn btn-secondary btn-sm">Répondre</a></td>
+    `;
+    ticketsTbody.appendChild(tr);
+  });
+
+  // 6. Draw Charts
+  drawCharts();
+}
+
+function drawCharts() {
+  // Sales 7 Days
+  const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  const salesData = [85000, 120000, 95000, 160000, 210000, 340000, 290000];
+  const weekSum = salesData.reduce((a, b) => a + b, 0);
+  document.getElementById('week-sales-total').textContent = AdminApp.formatFCFA(weekSum);
+
+  AdminApp.drawBarChart('salesBarChart', days, salesData, '#7c3aed');
+
+  // Payment Methods Donut
+  AdminApp.drawPieChart('paymentPieChart', [
+    { label: 'Wave', value: 45, color: '#00d2ff' },
+    { label: 'Orange Money', value: 25, color: '#ff7900' },
+    { label: 'Djamo', value: 15, color: '#7c3aed' },
+    { label: 'Push', value: 10, color: '#cc0000' },
+    { label: 'Carte', value: 5, color: '#10b981' }
+  ]);
+}
+
+// Order Validation from Dashboard
+function validateOrder(orderId) {
+  AdminApp.confirmAction(
+    'Validation de commande',
+    `Voulez-vous confirmer le paiement et valider la commande ${orderId} ?`,
+    () => {
+      const orders = AdminApp.getOrders();
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = 'confirmed';
+        AdminApp.saveOrders(orders);
+        AdminApp.addAdminLog(`Validation manuelle de la commande ${orderId} (${AdminApp.formatFCFA(order.total)})`);
+        AdminApp.showToast(`Commande ${orderId} validée avec succès !`, 'success');
+        loadDashboardData();
+      }
+    }
+  );
+}
+
+// Order Rejection from Dashboard
+function rejectOrder(orderId) {
+  AdminApp.confirmAction(
+    'Rejet de commande',
+    `Voulez-vous rejeter la commande ${orderId} ? Un avertissement sera transmis au client.`,
+    () => {
+      const orders = AdminApp.getOrders();
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = 'rejected';
+        AdminApp.saveOrders(orders);
+        AdminApp.addAdminLog(`Rejet de la commande ${orderId}`);
+        AdminApp.showToast(`Commande ${orderId} rejetée.`, 'error');
+        loadDashboardData();
+      }
+    }
+  );
+}
+</script>
+
+</body>
+</html>

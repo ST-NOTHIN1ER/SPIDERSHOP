@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion & Inscription Sécurisée — SPIDER SHOP #8</title>
+  <meta name="description" content="Accédez à votre compte SPIDER SHOP. Authentification sécurisée SHA-256 avec protection contre les attaques par force brute.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Fallback links for alternate path depths -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <style>
+    .auth-page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 40px;
+      position: relative;
+    }
+    .auth-split-container {
+      max-width: 1050px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(204, 0, 0, 0.15);
+    }
+    @media (max-width: 860px) {
+      .auth-split-container {
+        grid-template-columns: 1fr;
+      }
+      .auth-left-brand {
+        display: none;
+      }
+    }
+    .auth-left-brand {
+      background: linear-gradient(145deg, #12121a 0%, #0a0a0f 100%);
+      border-right: 1px solid var(--color-border);
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-right-form {
+      padding: 45px 45px;
+      background: rgba(18, 18, 26, 0.6);
+      backdrop-filter: blur(12px);
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 28px;
+    }
+    .auth-tab-btn {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+    .auth-tab-btn.active {
+      color: #ffffff;
+    }
+    .auth-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--color-primary);
+      box-shadow: 0 0 10px var(--color-primary);
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .strength-meter {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--color-surface-2);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s, background-color 0.3s;
+    }
+    .rate-limit-badge {
+      font-size: 0.8rem;
+      color: var(--color-warning);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body class="page-auth">
+
+  <!-- ========================================================================
+       1. FIXED NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" id="navBrandLogo">
+        <svg class="spider-emblem" viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M42 42 C28 28, 14 24, 6 36 M40 48 C24 43, 9 47, 4 62 M40 55 C25 56, 11 67, 8 82 M42 62 C30 72, 17 87, 14 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M58 42 C72 28, 86 24, 94 36 M60 48 C76 43, 91 47, 96 62 M60 55 C75 56, 89 67, 92 82 M58 62 C70 72, 83 87, 86 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 22 L50 14 L54 22 Z" fill="#ff1a1a" />
+            <circle cx="47" cy="20" r="1.5" fill="#ffffff" />
+            <circle cx="53" cy="20" r="1.5" fill="#ffffff" />
+            <ellipse cx="50" cy="34" rx="9" ry="8" fill="#8b0000" stroke="#cc0000" stroke-width="2" />
+            <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000" stroke="#ff1a1a" stroke-width="1.5" />
+            <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="900" font-size="16" fill="#ffffff" letter-spacing="-0.5">8</text>
+          </g>
+        </svg>
+        <span class="glitch-text" data-text="SPIDER SHOP">SPIDER SHOP</span>
+      </a>
+
+      <nav class="navbar-nav" id="navbarNav">
+        <a href="index.html" class="nav-link" id="navHome" data-i18n="nav_home">Accueil</a>
+        <a href="shop.html" class="nav-link" id="navShop" data-i18n="nav_shop">Boutique</a>
+        <a href="library.html" class="nav-link" id="navLibrary" data-i18n="nav_library">Bibliothèque</a>
+        <a href="support.html" class="nav-link" id="navSupport" data-i18n="nav_support">Assistance</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <!-- Language Switcher -->
+        <div class="lang-toggle" id="langToggle">
+          <button type="button" class="lang-btn active" data-lang="fr" id="langFrBtn">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" id="langEnBtn">EN</button>
+        </div>
+
+        <a href="cart.html" class="cart-btn" id="navCartBtn" aria-label="Panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Menu Mobile" onclick="document.getElementById('navbarNav').classList.toggle('open'); this.classList.toggle('active')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. AUTH SPLIT CONTAINER
+       ======================================================================== -->
+  <div class="auth-page-wrapper">
+    <div class="auth-split-container">
+      
+      <!-- Left side: Spider Lore & Security Badges -->
+      <div class="auth-left-brand">
+        <!-- Spider Web SVG -->
+        <svg viewBox="0 0 400 400" fill="none" style="position:absolute; top:-40px; right:-40px; width:280px; opacity:0.18; pointer-events:none;">
+          <path d="M200 200 L400 50 M200 200 L400 200 M200 200 L300 400" stroke="#cc0000" stroke-width="2"/>
+          <path d="M250 170 Q300 150 350 160 Q380 200 340 250" stroke="#7c3aed" stroke-width="1.5"/>
+        </svg>
+
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:24px;">
+            <svg viewBox="0 0 100 100" width="45" height="45" fill="none">
+              <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000"/>
+              <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani'" font-weight="900" font-size="16" fill="#ffffff">8</text>
+            </svg>
+            <span style="font-family:var(--font-heading); font-size:1.8rem; font-weight:800; color:#fff;">SPIDER SHOP</span>
+          </div>
+
+          <h2 style="font-size:2rem; color:#ffffff; margin-bottom:14px; line-height:1.2;">
+            ACCÈS RÉSERVÉ AUX MEMBRES #8
+          </h2>
+          <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:1.6; margin-bottom:30px;">
+            Identifiez-vous avec votre pseudonyme unique pour accéder à vos téléchargements de torrents, vos favoris et votre historique sécurisé.
+          </p>
+        </div>
+
+        <!-- Security Features List -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:1.2rem; color:#cc0000;">🛡️</span>
+            <div>
+              <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Cryptage SHA-256 Côté Client</div>
+              <div style="color:var(--color-text-subtle); font-size:0.8rem;">Votre mot de passe est haché avant toute vérification locale.</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:1.2rem; color:#7c3aed;">🔒</span>
+            <div>
+              <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Protection Anti-Force Brute</div>
+              <div style="color:var(--color-text-subtle); font-size:0.8rem;">Verrouillage automatique après 5 tentatives infructueuses.</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:1.2rem; color:#10b981;">⚡</span>
+            <div>
+              <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Email & Téléphone Optionnels</div>
+              <div style="color:var(--color-text-subtle); font-size:0.8rem;">Votre identifiant unique suffit pour créer votre compte.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--color-text-subtle); margin-top:30px;">
+          Système Spider Auth v1.0 • Phantom Troupe Protocol
+        </div>
+      </div>
+
+      <!-- Right side: Auth Form -->
+      <div class="auth-right-form">
+        <!-- Toggle Tabs: Login / Register -->
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthMode('login')">
+            Connexion
+          </button>
+          <button type="button" class="auth-tab-btn" id="tabBtnRegister" onclick="switchAuthMode('register')">
+            Créer un Compte
+          </button>
+        </div>
+
+        <!-- Rate Limit Feedback Banner -->
+        <div class="rate-limit-badge" id="rateLimitBadge">
+          ⚠️ Attention : <span id="rateLimitCount">5</span> tentatives restantes avant verrouillage temporaire.
+        </div>
+
+        <!-- ==================================================================
+             FORM 1: LOGIN FORM
+             ================================================================== -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <!-- Hidden CSRF -->
+          <input type="hidden" name="csrf_token" id="loginCsrfToken" value="spd-csrf-889922">
+
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">
+              Identifiant / Pseudo <span class="required">*</span>
+            </label>
+            <input type="text" id="loginUsername" class="form-control" placeholder="Entrez votre identifiant" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              Mot de Passe <span class="required">*</span>
+            </label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:0.85rem;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--color-text-muted);">
+              <input type="checkbox" id="rememberMe" checked style="accent-color:var(--color-primary);">
+              <span>Se souvenir de moi</span>
+            </label>
+            <a href="support.html" style="color:var(--color-primary-light);">Mot de passe oublié ?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg btn-glow" id="loginSubmitBtn" style="width:100%;">
+            <span>Se Connecter</span>
+          </button>
+        </form>
+
+        <!-- ==================================================================
+             FORM 2: REGISTER FORM
+             ================================================================== -->
+        <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+          <!-- Hidden CSRF -->
+          <input type="hidden" name="csrf_token" id="registerCsrfToken" value="spd-csrf-889922">
+
+          <div class="form-group">
+            <label class="form-label" for="regUsername">
+              Identifiant Unique <span class="required">*</span>
+            </label>
+            <input type="text" id="regUsername" class="form-control" placeholder="Choisissez un pseudo" required minlength="3" oninput="checkUsernameAvailabilityDebounced(this.value)">
+            <div id="usernameCheckFeedback" style="font-size:0.78rem; margin-top:4px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">
+              Mot de Passe <span class="required">*</span>
+            </label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" class="form-control" placeholder="8 caractères minimum" required minlength="6" oninput="evaluatePasswordStrength(this.value)">
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regPassword', this)">👁️</button>
+            </div>
+            <!-- Strength meter -->
+            <div class="strength-meter">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-top:4px; color:var(--color-text-subtle);">
+              <span>Force du mot de passe :</span>
+              <span id="strengthLabel">Faible</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">
+              Confirmer le Mot de Passe <span class="required">*</span>
+            </label>
+            <div class="password-wrap">
+              <input type="password" id="regConfirmPassword" class="form-control" placeholder="Retapez le mot de passe" required>
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)">👁️</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="regEmail">
+                Email <span style="color:var(--color-text-subtle); font-size:0.75rem;">(Optionnel)</span>
+              </label>
+              <input type="email" id="regEmail" class="form-control" placeholder="contact@example.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPhone">
+                Téléphone <span style="color:var(--color-text-subtle); font-size:0.75rem;">(Optionnel)</span>
+              </label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="+225 07...">
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px; font-size:0.85rem;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--color-text-muted);">
+              <input type="checkbox" id="regTerms" required style="accent-color:var(--color-primary);">
+              <span>J'accepte le règlement de confidentialité SPIDER SHOP</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg btn-glow" id="registerSubmitBtn" style="width:100%;">
+            <span>Créer mon Compte</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCRIPTS
+       ======================================================================== -->
+  <script src="js/security.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Auth Controller -->
+  <script>
+    let usernameCheckTimer = null;
+
+    function switchAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tabBtnLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBtnRegister').classList.toggle('active', !isLogin);
+
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+    }
+
+    function togglePasswordVisibility(fieldId, btn) {
+      const input = document.getElementById(fieldId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function evaluatePasswordStrength(val) {
+      const bar = document.getElementById('strengthBar');
+      const label = document.getElementById('strengthLabel');
+      if (!bar || !label) return;
+
+      let score = 0;
+      if (val.length >= 6) score += 25;
+      if (val.length >= 10) score += 25;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 25;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score += 25;
+
+      bar.style.width = score + '%';
+      if (score < 50) {
+        bar.style.backgroundColor = '#ef4444';
+        label.textContent = 'Faible';
+        label.style.color = '#ef4444';
+      } else if (score < 75) {
+        bar.style.backgroundColor = '#f59e0b';
+        label.textContent = 'Moyen';
+        label.style.color = '#f59e0b';
+      } else if (score < 100) {
+        bar.style.backgroundColor = '#10b981';
+        label.textContent = 'Fort';
+        label.style.color = '#10b981';
+      } else {
+        bar.style.backgroundColor = '#7c3aed';
+        label.textContent = 'Blindé #8';
+        label.style.color = '#a855f7';
+      }
+    }
+
+    function checkUsernameAvailabilityDebounced(username) {
+      clearTimeout(usernameCheckTimer);
+      const feedback = document.getElementById('usernameCheckFeedback');
+      if (!feedback) return;
+
+      const trimmed = username.trim();
+      if (trimmed.length < 3) {
+        feedback.textContent = 'Minimum 3 caractères';
+        feedback.style.color = '#ef4444';
+        return;
+      }
+
+      usernameCheckTimer = setTimeout(() => {
+        if (window.Auth && window.Auth._getAllUsers) {
+          const users = window.Auth._getAllUsers();
+          const exists = users.some(u => u.username.toLowerCase() === trimmed.toLowerCase());
+          if (exists) {
+            feedback.textContent = '✗ Ce pseudonyme est déjà pris';
+            feedback.style.color = '#ef4444';
+          } else {
+            feedback.textContent = '✓ Pseudonyme disponible';
+            feedback.style.color = '#10b981';
+          }
+        }
+      }, 350);
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const usernameInput = document.getElementById('loginUsername');
+      const passwordInput = document.getElementById('loginPassword');
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Connexion en cours...</span>';
+
+      try {
+        if (window.Auth) {
+          const res = await window.Auth.login(username, password);
+          if (res.success) {
+            // Check return URL
+            const params = new URLSearchParams(window.location.search);
+            const redirect = params.get('redirect') || 'profile.html';
+            window.location.href = redirect;
+          } else {
+            alert(res.error || 'Identifiant ou mot de passe incorrect.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Se Connecter</span>';
+            checkRateLimitDisplay();
+          }
+        } else {
+          // Fallback demo login
+          setTimeout(() => {
+            window.location.href = 'profile.html';
+          }, 800);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Erreur lors de la connexion.');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Se Connecter</span>';
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('registerSubmitBtn');
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPass = document.getElementById('regConfirmPassword').value;
+      const email = document.getElementById('regEmail').value.trim() || null;
+      const phone = document.getElementById('regPhone').value.trim() || null;
+
+      if (password !== confirmPass) {
+        alert('Les mots de passe ne correspondent pas.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Création du compte...</span>';
+
+      try {
+        if (window.Auth) {
+          const res = await window.Auth.register({ username, password, email, phone });
+          if (res.success) {
+            alert('Compte créé avec succès ! Bienvenue dans la Brigade #8.');
+            window.location.href = 'profile.html';
+          } else {
+            alert(res.error || 'Erreur lors de la création du compte.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Créer mon Compte</span>';
+          }
+        } else {
+          setTimeout(() => {
+            window.location.href = 'profile.html';
+          }, 800);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Erreur lors de l\'enregistrement.');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Créer mon Compte</span>';
+      }
+    }
+
+    function checkRateLimitDisplay() {
+      // Show warning badge if attempts failed
+      const badge = document.getElementById('rateLimitBadge');
+      if (!badge) return;
+      badge.style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check query mode
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'register') {
+        switchAuthMode('register');
+      }
+
+      // If already logged in, redirect
+      if (window.Auth && window.Auth.isLoggedIn()) {
+        const user = window.Auth.getCurrentUser();
+        if (confirm(`Vous êtes déjà connecté en tant que "${user.username}". Voulez-vous aller sur votre profil ?`)) {
+          window.location.href = 'profile.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

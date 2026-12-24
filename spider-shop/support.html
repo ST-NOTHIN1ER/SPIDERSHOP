@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistance Client & Bot Spider — SPIDER SHOP #8</title>
+  <meta name="description" content="Assistance 24/7 SPIDER SHOP. Obtenez de l'aide en direct avec notre Bot d'assistance intelligent ou connectez-vous avec nos assistants via WhatsApp sécurisé.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Fallback links for alternate path depths -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <style>
+    .support-hero-section {
+      padding: 120px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(204, 0, 0, 0.12) 0%, transparent 70%);
+      position: relative;
+    }
+    .chat-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(204, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+    }
+    .chat-header {
+      padding: 16px 24px;
+      background: var(--color-surface-2);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-messages-area {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: rgba(10, 10, 15, 0.4);
+    }
+    .chat-message {
+      display: flex;
+      gap: 12px;
+      max-width: 80%;
+    }
+    .chat-message.bot {
+      align-self: flex-start;
+    }
+    .chat-message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .msg-avatar.bot {
+      background: var(--color-primary);
+      box-shadow: 0 0 10px var(--color-primary-glow);
+    }
+    .msg-avatar.user {
+      background: var(--color-accent);
+      box-shadow: 0 0 10px var(--color-accent-glow);
+    }
+    .msg-bubble {
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .chat-message.bot .msg-bubble {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: #ffffff;
+      border-top-left-radius: 4px;
+    }
+    .chat-message.user .msg-bubble {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: #ffffff;
+      border-top-right-radius: 4px;
+      box-shadow: 0 0 12px var(--color-primary-glow);
+    }
+    .quick-actions-bar {
+      padding: 12px 20px;
+      background: var(--color-surface-2);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .quick-chip {
+      padding: 6px 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-chip:hover {
+      border-color: var(--color-primary);
+      color: #ffffff;
+      background: rgba(204, 0, 0, 0.1);
+    }
+    .chat-input-area {
+      padding: 16px 20px;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 12px 18px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      color: #ffffff;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+    }
+    .chat-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 12px var(--color-primary-glow);
+    }
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 6px 12px;
+      background: var(--color-surface-2);
+      border-radius: var(--radius-full);
+      width: fit-content;
+    }
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-primary-light);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+    }
+    .faq-accordion-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-question-btn {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: background var(--transition-fast);
+    }
+    .faq-question-btn:hover {
+      background: var(--color-surface-2);
+    }
+    .faq-answer-pane {
+      display: none;
+      padding: 0 22px 20px;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .faq-answer-pane.open {
+      display: block;
+    }
+  </style>
+</head>
+<body class="page-support">
+
+  <!-- ========================================================================
+       1. FIXED NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" id="navBrandLogo">
+        <svg class="spider-emblem" viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M42 42 C28 28, 14 24, 6 36 M40 48 C24 43, 9 47, 4 62 M40 55 C25 56, 11 67, 8 82 M42 62 C30 72, 17 87, 14 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M58 42 C72 28, 86 24, 94 36 M60 48 C76 43, 91 47, 96 62 M60 55 C75 56, 89 67, 92 82 M58 62 C70 72, 83 87, 86 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 22 L50 14 L54 22 Z" fill="#ff1a1a" />
+            <circle cx="47" cy="20" r="1.5" fill="#ffffff" />
+            <circle cx="53" cy="20" r="1.5" fill="#ffffff" />
+            <ellipse cx="50" cy="34" rx="9" ry="8" fill="#8b0000" stroke="#cc0000" stroke-width="2" />
+            <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000" stroke="#ff1a1a" stroke-width="1.5" />
+            <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="900" font-size="16" fill="#ffffff" letter-spacing="-0.5">8</text>
+          </g>
+        </svg>
+        <span class="glitch-text" data-text="SPIDER SHOP">SPIDER SHOP</span>
+      </a>
+
+      <nav class="navbar-nav" id="navbarNav">
+        <a href="index.html" class="nav-link" id="navHome" data-i18n="nav_home">Accueil</a>
+        <a href="shop.html" class="nav-link" id="navShop" data-i18n="nav_shop">Boutique</a>
+        <a href="library.html" class="nav-link" id="navLibrary" data-i18n="nav_library">Bibliothèque</a>
+        <a href="support.html" class="nav-link active" id="navSupport" data-i18n="nav_support">Assistance</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <!-- Language Switcher -->
+        <div class="lang-toggle" id="langToggle">
+          <button type="button" class="lang-btn active" data-lang="fr" id="langFrBtn">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" id="langEnBtn">EN</button>
+        </div>
+
+        <a href="cart.html" class="cart-btn" id="navCartBtn" aria-label="Panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+
+        <!-- Dynamic User Auth Container -->
+        <div class="auth-nav-container" id="authNavContainer">
+          <a href="auth.html" class="btn btn-sm btn-outline" id="navLoginBtn" data-i18n="nav_login">Connexion</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Menu Mobile" onclick="document.getElementById('navbarNav').classList.toggle('open'); this.classList.toggle('active')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. SUPPORT HERO
+       ======================================================================== -->
+  <section class="support-hero-section">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="hero-tag" style="margin-bottom:12px;">ASSISTANCE DÉDIÉE 24/7</div>
+      <h1 style="font-size:2.5rem; color:#ffffff; margin-bottom:12px;">CENTRE DE SUPPORT SPIDER</h1>
+      <p style="color:var(--color-text-muted); max-width:620px; margin:0 auto 20px;">
+        Posez vos questions sur vos paiements, téléchargements de torrents ou demandez une prise en charge directe par notre équipe.
+      </p>
+
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:6px 16px; border-radius:var(--radius-full); font-size:0.85rem; color:#10b981;">
+        <span style="width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
+        <span>Bot Spider Actif • 3 Assistants connectés</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. INTERACTIVE CHAT BOT INTERFACE
+       ======================================================================== -->
+  <section style="padding:0 0 60px;">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      
+      <div class="chat-wrapper" id="chatBotWrapper">
+        
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:36px; height:36px; border-radius:50%; background:var(--color-primary); display:flex; align-items:center; justify-content:center; font-size:1.2rem;">
+              🕷️
+            </div>
+            <div>
+              <strong style="color:#ffffff; font-size:1rem; display:block;">Bot d'Assistance Spider</strong>
+              <small style="color:#10b981; font-size:0.78rem;">Répond en moins de 5 secondes</small>
+            </div>
+          </div>
+
+          <!-- Direct WhatsApp Escalation Button (Phone is NOT shown directly in UI) -->
+          <button type="button" class="btn btn-sm btn-outline" style="border-color:#25d366; color:#25d366; display:flex; align-items:center; gap:6px;" onclick="escalateToWhatsApp('Demande générale')">
+            <span>💬 Ouvrir WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Chat Messages Scroll Area -->
+        <div class="chat-messages-area" id="chatMessagesArea">
+          <!-- Bot greeting -->
+          <div class="chat-message bot">
+            <div class="msg-avatar bot">🕷️</div>
+            <div class="msg-bubble">
+              Salutations membre de la Brigade ! Je suis le bot d'assistance officiel de <strong>SPIDER SHOP</strong>.
+              <br><br>
+              Comment puis-je vous aider aujourd'hui ? Vous pouvez cliquer sur une suggestion ci-dessous ou taper directement votre question.
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator (Hidden by default) -->
+        <div id="typingIndicatorWrap" style="display:none; padding:8px 24px;">
+          <div class="typing-dots">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="quick-actions-bar">
+          <button type="button" class="quick-chip" onclick="sendQuickMessage('Comment payer avec Wave ?')">🌊 Paiement Wave</button>
+          <button type="button" class="quick-chip" onclick="sendQuickMessage('Comment télécharger un torrent ?')">⚡ Télécharger Torrent</button>
+          <button type="button" class="quick-chip" onclick="sendQuickMessage('Où voir ma commande ?')">📦 Suivi Commande</button>
+          <button type="button" class="quick-chip" onclick="sendQuickMessage('Parler à un assistant humain')">👤 Parler à un Assistant</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+          <input type="text" id="chatInputMessage" class="chat-input" placeholder="Écrivez votre message ici..." autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm btn-glow" style="padding:10px 20px;">
+            Envoyer
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. FAQ ACCORDION SECTION
+       ======================================================================== -->
+  <section style="padding:40px 0 80px; background:var(--color-surface-2);">
+    <div class="container" style="max-width:900px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="text-center" style="margin-bottom:36px;">
+        <h2 style="font-size:2rem; color:#ffffff; margin-bottom:8px;">QUESTIONS FRÉQUENTES (FAQ)</h2>
+        <p style="color:var(--color-text-muted);">Toutes les réponses pour tirer le maximum de vos jeux et torrents.</p>
+      </div>
+
+      <div class="faq-list">
+        <!-- FAQ 1 -->
+        <div class="faq-accordion-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <span>Comment télécharger les fichiers .torrent après achat ?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer-pane">
+            Dès validation de votre paiement par nos assistants, rendez-vous dans l'onglet <strong>Transactions</strong> de votre profil client. Vous y trouverez le bouton <strong>Accéder aux Torrents</strong> qui télécharge le fichier <code>.torrent</code> vérifié ainsi que la clé de déchiffrement.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-accordion-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <span>Quels sont les délais de validation pour Wave, Djamo et Orange Money ?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer-pane">
+            La validation est semi-automatisée par notre bot et nos assistants connectés. En temps normal, la vérification s'effectue en <strong>2 à 10 minutes</strong>. Une fois validé, le statut de votre commande passe immédiatement à "Validé".
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-accordion-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <span>Les torrents proposés sont-ils sécurisés et sans virus ?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer-pane">
+            Absolument. Chaque fichier publié sur SPIDER SHOP est testé sur machine virtuelle isolée et scanné contre tout malware. Nous fournissons également le checksum <strong>SHA-256</strong> sur la fiche produit pour que vous puissiez vérifier l'intégrité exacte du fichier.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-accordion-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <span>Que faire si mon jeu mobile ne s'installe pas ?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer-pane">
+            Assurez-vous d'avoir autorisé l'installation d'applications de sources inconnues dans les paramètres de sécurité Android. Si vous avez besoin d'aide pour extraire les fichiers OBB, contactez notre bot ou consultez notre <strong>Bibliothèque de Guides</strong>.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-accordion-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <span>Mon numéro ou email sont-ils obligatoires pour commander ?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer-pane">
+            Non ! Sur SPIDER SHOP, vous pouvez créer un compte avec uniquement votre <strong>identifiant unique</strong> et un mot de passe. L'adresse email et le numéro de téléphone sont totalement facultatifs afin de garantir votre vie privée.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. FOOTER
+       ======================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--space-2xl); padding:var(--space-3xl) 0 var(--space-xl);">
+        <div class="footer-col">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <svg viewBox="0 0 100 100" width="30" height="30" fill="none">
+              <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000"/>
+              <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani'" font-weight="900" font-size="16" fill="#ffffff">8</text>
+            </svg>
+            <span style="font-family:var(--font-heading); font-size:1.4rem; font-weight:800; color:#fff;">SPIDER SHOP</span>
+          </div>
+          <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            Plateforme gaming de la Brigade Fantôme #8. Jeux rares vérifiés, torrents sécurisés et assistance continue.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:#10b981;">
+            <span class="status-indicator-dot" style="width:8px; height:8px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></span>
+            <span>Serveurs en ligne • Sécurité SHA-256</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Navigation</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="index.html" style="color:inherit;">Accueil</a></li>
+            <li><a href="shop.html" style="color:inherit;">Boutique Complète</a></li>
+            <li><a href="shop.html?category=pc" style="color:inherit;">Jeux PC</a></li>
+            <li><a href="shop.html?category=mobile" style="color:inherit;">Jeux Mobile</a></li>
+            <li><a href="library.html" style="color:inherit;">Bibliothèque de Guides</a></li>
+            <li><a href="support.html" style="color:inherit;">Support & WhatsApp Bot</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Espace Client</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="auth.html" style="color:inherit;">Connexion Client</a></li>
+            <li><a href="auth.html?mode=register" style="color:inherit;">Créer un Compte</a></li>
+            <li><a href="profile.html" style="color:inherit;">Mon Profil & Historique</a></li>
+            <li><a href="cart.html" style="color:inherit;">Mon Panier</a></li>
+            <li><a href="admin/index.html" style="color:rgba(204,0,0,0.7); font-size:0.85rem;">Accès Administration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Paiements Sécurisés</h4>
+          <p style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom:12px;">
+            Règlement direct en FCFA via services sécurisés :
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Wave</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Djamo</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Orange Money</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Push</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Visa</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Mastercard</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--color-border); padding:20px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.85rem; color:var(--color-text-subtle);">
+        <div>&copy; 2026 SPIDER SHOP — Phantom Troupe Edition #8. Tous droits réservés.</div>
+        <div style="display:flex; gap:16px;">
+          <span>Confidentialité</span>
+          <span>Conditions Générales</span>
+          <span>Sécurité</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SCRIPTS
+       ======================================================================== -->
+  <script src="js/security.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Support & Bot Controller -->
+  <script>
+    // Critical: WhatsApp target encoded in memory (+1 226 798 7201)
+    // The number is NEVER shown directly in the UI.
+    const _wpAdminKey = '12267987201';
+
+    function appendMessage(sender, text, isEscalation = false) {
+      const area = document.getElementById('chatMessagesArea');
+      if (!area) return;
+
+      const isBot = sender === 'bot';
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `chat-message ${isBot ? 'bot' : 'user'}`;
+
+      let contentHtml = text;
+      if (isEscalation) {
+        contentHtml += `
+          <div style="margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.1);">
+            <button type="button" class="btn btn-sm btn-outline" style="border-color:#25d366; color:#25d366;" onclick="escalateToWhatsApp('Transfert demande d\\'assistance')">
+              👉 Transférer ma demande à l'Assistant WhatsApp
+            </button>
+          </div>
+        `;
+      }
+
+      msgDiv.innerHTML = `
+        <div class="msg-avatar ${isBot ? 'bot' : 'user'}">${isBot ? '🕷️' : '👤'}</div>
+        <div class="msg-bubble">${contentHtml}</div>
+      `;
+
+      area.appendChild(msgDiv);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function showTyping(show) {
+      const el = document.getElementById('typingIndicatorWrap');
+      if (el) el.style.display = show ? 'block' : 'none';
+      const area = document.getElementById('chatMessagesArea');
+      if (area) area.scrollTop = area.scrollHeight;
+    }
+
+    function sendQuickMessage(text) {
+      appendMessage('user', text);
+      processBotResponse(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInputMessage');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      appendMessage('user', text);
+      processBotResponse(text);
+    }
+
+    function processBotResponse(query) {
+      showTyping(true);
+      const q = query.toLowerCase();
+
+      setTimeout(() => {
+        showTyping(false);
+
+        if (q.includes('wave') || q.includes('djamo') || q.includes('orange') || q.includes('payer') || q.includes('paiement')) {
+          appendMessage('bot', "Pour payer par <strong>Wave, Djamo ou Orange Money</strong>, ajoutez vos jeux au panier, cliquez sur <em>Procéder au Paiement</em> et sélectionnez votre méthode. Le numéro récepteur vous sera fourni dans les instructions.");
+        } else if (q.includes('torrent') || q.includes('télécharger') || q.includes('iso') || q.includes('fichier')) {
+          appendMessage('bot', "Nos fichiers torrents sont débloqués immédiatement après confirmation de votre règlement. Vous les trouverez dans la section <strong>Transactions</strong> de votre profil client.");
+        } else if (q.includes('commande') || q.includes('suivi') || q.includes('référence')) {
+          appendMessage('bot', "Vous pouvez suivre toutes vos commandes dans votre <strong>Profil &rarr; Transactions</strong>. Les validations sont généralement faites en moins de 10 minutes.");
+        } else if (q.includes('humain') || q.includes('assistant') || q.includes('whatsapp') || q.includes('problème') || q.includes('erreur') || q.includes('remboursement')) {
+          appendMessage('bot', "Je transmets votre situation à notre équipe d'assistants humains. Cliquez sur le lien ci-dessous pour ouvrir directement WhatsApp avec votre message pré-rempli :", true);
+        } else {
+          appendMessage('bot', "J'ai bien noté votre message. Si vous souhaitez une assistance personnalisée de l'un de nos administrateurs ou assistants, je peux vous mettre en relation immédiate sur WhatsApp :", true);
+        }
+      }, 700);
+    }
+
+    function escalateToWhatsApp(reason) {
+      const user = window.Auth ? window.Auth.getCurrentUser() : null;
+      const username = user ? user.username : 'Client Invité';
+      const msg = encodeURIComponent(`Bonjour SPIDER SHOP ! Je sollicite une assistance (${reason}) pour mon compte : ${username}.`);
+      // Never show the phone number in the UI, open via API
+      window.open(`https://wa.me/${_wpAdminKey}?text=${msg}`, '_blank');
+    }
+
+    function toggleFaq(btn) {
+      const pane = btn.nextElementSibling;
+      const isOpen = pane.classList.contains('open');
+      document.querySelectorAll('.faq-answer-pane').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.faq-question-btn span:last-child').forEach(s => s.textContent = '+');
+      if (!isOpen) {
+        pane.classList.add('open');
+        btn.querySelector('span:last-child').textContent = '−';
+      }
+    }
+
+    function updateNavbar() {
+      const authBox = document.getElementById('authNavContainer');
+      if (authBox && window.Auth && window.Auth.isLoggedIn()) {
+        const user = window.Auth.getCurrentUser();
+        const initial = (user.username || 'U').charAt(0).toUpperCase();
+        authBox.innerHTML = `
+          <a href="profile.html" class="nav-avatar-btn" style="display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-full); color:#fff; text-decoration:none;">
+            <span style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem; box-shadow:0 0 8px var(--color-primary-glow);">${initial}</span>
+            <span style="font-weight:600; font-size:0.85rem;">${user.username}</span>
+          </a>
+        `;
+      }
+      const badge = document.getElementById('navCartBadge');
+      if (badge && window.Cart) {
+        badge.textContent = window.Cart.getCount();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNavbar();
+    });
+  </script>
+</body>
+</html>

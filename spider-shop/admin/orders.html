@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Commandes | SPIDER SHOP Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23cc0000'/><text x='50' y='65' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>8</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Dynamic Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-box">
+          <h1>Suivi & Validation des Commandes</h1>
+          <div class="page-breadcrumbs">
+            <span>Spider Shop</span> &bull; <span>Admin</span> &bull; <span style="color: var(--accent-light);">Transactions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-pill">
+          <span class="live-indicator-dot"></span>
+          <span><strong class="live-visitor-count">38</strong> en ligne</span>
+        </div>
+        <button id="btn-export-csv" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Exporter CSV</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="admin-content">
+      
+      <!-- 1. Stats Bar (Total, Pending, Confirmed, Rejected) -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Volume Total des Ventes</span>
+            <div class="stat-icon purple">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-total-amount" style="font-size: 1.6rem;">--</div>
+          <div class="stat-subtext"><span id="stat-total-count">0</span> commande(s) au total</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">En Attente de Validation</span>
+            <div class="stat-icon amber">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-pending-amount" style="color: #fbbf24; font-size: 1.6rem;">--</div>
+          <div class="stat-subtext"><span id="stat-pending-count">0</span> à vérifier d'urgence</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Paiements Validés</span>
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-confirmed-amount" style="color: #34d399; font-size: 1.6rem;">--</div>
+          <div class="stat-subtext"><span id="stat-confirmed-count">0</span> commande(s) livrée(s)</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Paiements Rejetés</span>
+            <div class="stat-icon red">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-rejected-amount" style="color: #f87171; font-size: 1.6rem;">--</div>
+          <div class="stat-subtext"><span id="stat-rejected-count">0</span> transaction(s) annulée(s)</div>
+        </div>
+      </section>
+
+      <!-- 2. Filter Bar -->
+      <section class="filter-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="order-search" class="form-control" placeholder="Rechercher par référence #ORD, client, téléphone...">
+        </div>
+
+        <div class="filter-actions">
+          <select id="filter-status" class="form-control" style="width: auto;">
+            <option value="all">Tous les Statuts</option>
+            <option value="pending">En attente (Action requise)</option>
+            <option value="confirmed">Confirmé</option>
+            <option value="rejected">Rejeté</option>
+          </select>
+
+          <select id="filter-method" class="form-control" style="width: auto;">
+            <option value="all">Tous les Moyens de Paiement</option>
+            <option value="Wave">Wave</option>
+            <option value="Orange Money">Orange Money</option>
+            <option value="Djamo">Djamo</option>
+            <option value="Push">Push</option>
+            <option value="Visa">Carte Bancaire (Visa/MC)</option>
+          </select>
+
+          <input type="date" id="filter-date" class="form-control" style="width: auto;" title="Filtrer par date">
+        </div>
+      </section>
+
+      <!-- 3. Orders Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Journal des Commandes</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Cliquez sur une ligne ou "Détails" pour examiner la preuve</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Réf. Commande</th>
+                <th>Client</th>
+                <th>Téléphone / Contact</th>
+                <th>Articles commandés</th>
+                <th>Total (FCFA)</th>
+                <th>Moyen</th>
+                <th>Statut</th>
+                <th>Date & Heure</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: ORDER DETAIL & VALIDATION
+     ========================================================================== -->
+<div id="order-detail-modal" class="modal-overlay">
+  <div class="modal-container modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span id="modal-order-title">Détail de la Commande</span>
+      </h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+
+    <div class="modal-body" id="modal-order-content">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="modal-footer" id="modal-order-footer">
+      <!-- Action buttons populated via JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Receipt Container for Printing -->
+<div id="receipt-print-area" style="display: none;"></div>
+
+<!-- Scripts -->
+<script src="../js/security.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/currency.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/bot.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+
+<script>
+let currentViewingOrderId = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await AdminApp.init('orders');
+  renderOrders();
+  setupEventListeners();
+});
+
+function setupEventListeners() {
+  document.getElementById('order-search').addEventListener('input', renderOrders);
+  document.getElementById('filter-status').addEventListener('change', renderOrders);
+  document.getElementById('filter-method').addEventListener('change', renderOrders);
+  document.getElementById('filter-date').addEventListener('change', renderOrders);
+
+  // CSV Export
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const orders = AdminApp.getOrders();
+    const headers = ['ID Commande', 'Client', 'Telephone', 'Articles', 'Total FCFA', 'Moyen Paiement', 'Statut', 'Date', 'Preuve'];
+    const rows = orders.map(o => [
+      o.id,
+      o.username || 'Client',
+      o.phone || '',
+      (o.items || []).map(i => `${i.title} (x${i.quantity})`).join(', '),
+      o.total,
+      o.method || '',
+      o.status,
+      new Date(o.date).toLocaleString('fr-FR'),
+      o.proof || ''
+    ]);
+    AdminApp.exportToCSV(`spider_shop_commandes_${new Date().toISOString().slice(0, 10)}.csv`, headers, rows);
+    AdminApp.showToast('Export CSV généré avec succès !', 'success');
+  });
+}
+
+function renderOrders() {
+  const orders = AdminApp.getOrders();
+  const search = document.getElementById('order-search').value.toLowerCase().trim();
+  const statusFilter = document.getElementById('filter-status').value;
+  const methodFilter = document.getElementById('filter-method').value;
+  const dateFilter = document.getElementById('filter-date').value;
+
+  // Compute Stats
+  let totalAmt = 0;
+  let pendingAmt = 0;
+  let confirmedAmt = 0;
+  let rejectedAmt = 0;
+
+  let pendingCount = 0;
+  let confirmedCount = 0;
+  let rejectedCount = 0;
+
+  orders.forEach(o => {
+    const val = Number(o.total) || 0;
+    totalAmt += val;
+    if (o.status === 'pending') {
+      pendingAmt += val;
+      pendingCount++;
+    } else if (o.status === 'confirmed') {
+      confirmedAmt += val;
+      confirmedCount++;
+    } else if (o.status === 'rejected') {
+      rejectedAmt += val;
+      rejectedCount++;
+    }
+  });
+
+  document.getElementById('stat-total-amount').textContent = AdminApp.formatFCFA(totalAmt);
+  document.getElementById('stat-total-count').textContent = orders.length;
+
+  document.getElementById('stat-pending-amount').textContent = AdminApp.formatFCFA(pendingAmt);
+  document.getElementById('stat-pending-count').textContent = pendingCount;
+
+  document.getElementById('stat-confirmed-amount').textContent = AdminApp.formatFCFA(confirmedAmt);
+  document.getElementById('stat-confirmed-count').textContent = confirmedCount;
+
+  document.getElementById('stat-rejected-amount').textContent = AdminApp.formatFCFA(rejectedAmt);
+  document.getElementById('stat-rejected-count').textContent = rejectedCount;
+
+  // Filter Table
+  const filtered = orders.filter(o => {
+    const matchSearch = !search ||
+      (o.id || '').toLowerCase().includes(search) ||
+      (o.username || '').toLowerCase().includes(search) ||
+      (o.phone || '').toLowerCase().includes(search);
+
+    const matchStatus = statusFilter === 'all' || o.status === statusFilter;
+    const matchMethod = methodFilter === 'all' || (o.method || '').includes(methodFilter);
+    
+    let matchDate = true;
+    if (dateFilter) {
+      matchDate = (o.date || '').slice(0, 10) === dateFilter;
+    }
+
+    return matchSearch && matchStatus && matchMethod && matchDate;
+  });
+
+  const tbody = document.getElementById('orders-tbody');
+  tbody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 3rem;">Aucune commande correspondante.</td></tr>';
+    return;
+  }
+
+  filtered.forEach(o => {
+    let bClass = 'badge-pending';
+    let bText = 'En attente';
+    if (o.status === 'confirmed') {
+      bClass = 'badge-confirmed';
+      bText = 'Confirmé';
+    } else if (o.status === 'rejected') {
+      bClass = 'badge-rejected';
+      bText = 'Rejeté';
+    }
+
+    const itemsSummary = (o.items || []).map(i => `${i.title} (x${i.quantity})`).join(', ') || '1 produit';
+    const dateFormatted = new Date(o.date).toLocaleString('fr-FR', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong style="color: var(--accent-light);">${o.id}</strong></td>
+      <td><strong>${o.username || 'Client'}</strong></td>
+      <td style="color: var(--text-muted);">${o.phone || 'Non renseigné'}</td>
+      <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${itemsSummary}">${itemsSummary}</td>
+      <td><strong>${AdminApp.formatFCFA(o.total)}</strong></td>
+      <td><span class="badge badge-category">${o.method || 'Paiement'}</span></td>
+      <td><span class="badge ${bClass}">${bText}</span></td>
+      <td style="font-size: 0.78rem; color: var(--text-muted);">${dateFormatted}</td>
+      <td style="text-align: right;">
+        <div class="table-actions" style="justify-content: flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="viewOrderDetail('${o.id}')">Détails</button>
+          ${o.status === 'pending' ? `
+            <button class="btn btn-success btn-sm" onclick="quickValidateOrder('${o.id}')" title="Valider">✓</button>
+            <button class="btn btn-danger btn-sm" onclick="quickRejectOrder('${o.id}')" title="Rejeter">✕</button>
+          ` : ''}
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function viewOrderDetail(orderId) {
+  currentViewingOrderId = orderId;
+  const orders = AdminApp.getOrders();
+  const o = orders.find(ord => ord.id === orderId);
+  if (!o) return;
+
+  document.getElementById('modal-order-title').textContent = `Détail Commande #${o.id}`;
+
+  let bClass = 'badge-pending';
+  let bText = 'En attente de validation';
+  if (o.status === 'confirmed') {
+    bClass = 'badge-confirmed';
+    bText = 'Commande Validée & Payée';
+  } else if (o.status === 'rejected') {
+    bClass = 'badge-rejected';
+    bText = 'Commande Rejetée';
+  }
+
+  const content = document.getElementById('modal-order-content');
+  content.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+      <div>
+        <h4 style="font-size: 1.3rem;">Réf: ${o.id}</h4>
+        <p style="color: var(--text-muted); font-size: 0.8rem;">Date d'émission: ${new Date(o.date).toLocaleString('fr-FR')}</p>
+      </div>
+      <div>
+        <span class="badge ${bClass}" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">${bText}</span>
+      </div>
+    </div>
+
+    <!-- Client Info -->
+    <div class="form-row" style="background: var(--surface-2); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 1.5rem;">
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Client</span>
+        <div style="font-weight: 600; font-size: 1rem;">${o.username || 'Client Inconnu'}</div>
+      </div>
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Téléphone WhatsApp</span>
+        <div style="font-weight: 600; font-size: 1rem;">${o.phone || 'Non renseigné'}</div>
+      </div>
+      <div>
+        <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Mode de Paiement</span>
+        <div style="font-weight: 600; font-size: 1rem; color: var(--accent-light);">${o.method || 'Standard'}</div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <h4 style="margin-bottom: 0.75rem; font-size: 1rem;">Articles Commandés</h4>
+    <div class="table-responsive" style="margin-bottom: 1.5rem;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Article</th>
+            <th>Prix Unitaire</th>
+            <th>Quantité</th>
+            <th style="text-align: right;">Total Ligne</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(o.items || []).map(item => `
+            <tr>
+              <td><strong>${item.title}</strong></td>
+              <td>${AdminApp.formatFCFA(item.price)}</td>
+              <td>${item.quantity || 1}</td>
+              <td style="text-align: right;"><strong>${AdminApp.formatFCFA((item.price || 0) * (item.quantity || 1))}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" style="text-align: right; font-weight: 700; font-size: 1.05rem;">TOTAL GÉNÉRAL :</td>
+            <td style="text-align: right; font-weight: 800; font-size: 1.2rem; color: #34d399;">${AdminApp.formatFCFA(o.total)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Payment Proof Section -->
+    <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem;">
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span>🔍 Preuve de Paiement Fournie par le Client</span>
+      </h4>
+      <div style="font-family: monospace; font-size: 0.88rem; background: var(--surface-3); padding: 0.75rem 1rem; border-radius: 4px; border: 1px solid var(--border);">
+        ${o.proof || 'Aucun identifiant de transaction n’a été saisi lors de la validation.'}
+      </div>
+    </div>
+  `;
+
+  // Modal Footer Buttons
+  const footer = document.getElementById('modal-order-footer');
+  footer.innerHTML = `
+    <button class="btn btn-secondary btn-sm" onclick="downloadReceipt('${o.id}')">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Télécharger Reçu</span>
+    </button>
+    <button class="btn btn-secondary btn-sm" data-dismiss="modal">Fermer</button>
+    ${o.status === 'pending' ? `
+      <button class="btn btn-danger btn-sm" onclick="rejectCurrentOrder()">Rejeter</button>
+      <button class="btn btn-success btn-sm" onclick="validateCurrentOrder()">Valider la Commande</button>
+    ` : ''}
+  `;
+
+  AdminApp.openModal('order-detail-modal');
+}
+
+function quickValidateOrder(orderId) {
+  AdminApp.confirmAction(
+    'Validation Commande',
+    `Confirmez-vous la réception du paiement pour la commande ${orderId} ?`,
+    () => {
+      const orders = AdminApp.getOrders();
+      const o = orders.find(ord => ord.id === orderId);
+      if (o) {
+        o.status = 'confirmed';
+        AdminApp.saveOrders(orders);
+        AdminApp.addAdminLog(`Validation de la commande ${orderId} (${AdminApp.formatFCFA(o.total)})`);
+        AdminApp.showToast(`Commande ${orderId} confirmée avec succès !`, 'success');
+        renderOrders();
+      }
+    }
+  );
+}
+
+function quickRejectOrder(orderId) {
+  AdminApp.confirmAction(
+    'Rejet de Commande',
+    `Confirmez-vous le rejet de la commande ${orderId} ?`,
+    () => {
+      const orders = AdminApp.getOrders();
+      const o = orders.find(ord => ord.id === orderId);
+      if (o) {
+        o.status = 'rejected';
+        AdminApp.saveOrders(orders);
+        AdminApp.addAdminLog(`Rejet de la commande ${orderId}`);
+        AdminApp.showToast(`Commande ${orderId} rejetée.`, 'error');
+        renderOrders();
+      }
+    }
+  );
+}
+
+function validateCurrentOrder() {
+  if (currentViewingOrderId) {
+    quickValidateOrder(currentViewingOrderId);
+    AdminApp.closeModal('order-detail-modal');
+  }
+}
+
+function rejectCurrentOrder() {
+  if (currentViewingOrderId) {
+    quickRejectOrder(currentViewingOrderId);
+    AdminApp.closeModal('order-detail-modal');
+  }
+}
+
+// Download printable HTML receipt
+function downloadReceipt(orderId) {
+  const orders = AdminApp.getOrders();
+  const o = orders.find(ord => ord.id === orderId);
+  if (!o) return;
+
+  const receiptHtml = `
+    <html>
+    <head>
+      <title>Reçu SPIDER SHOP - ${o.id}</title>
+      <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; color: #111; padding: 40px; margin: 0; }
+        .receipt-box { max-width: 650px; margin: auto; border: 1px solid #ddd; padding: 30px; border-radius: 8px; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #cc0000; padding-bottom: 15px; margin-bottom: 20px; }
+        .brand { font-size: 24px; font-weight: bold; color: #cc0000; }
+        .table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .table th, .table td { border-bottom: 1px solid #eee; padding: 10px; text-align: left; }
+        .table th { background: #f8f8f8; }
+        .total-row { font-size: 18px; font-weight: bold; text-align: right; }
+        .footer { text-align: center; color: #777; font-size: 12px; margin-top: 30px; }
+      </style>
+    </head>
+    <body>
+      <div class="receipt-box">
+        <div class="header">
+          <div>
+            <div class="brand">SPIDER SHOP</div>
+            <div>Boutique Gaming Officielle</div>
+          </div>
+          <div style="text-align: right;">
+            <strong>REÇU OFFICIEL</strong><br>
+            Réf: ${o.id}<br>
+            Date: ${new Date(o.date).toLocaleDateString('fr-FR')}
+          </div>
+        </div>
+        <p><strong>Client :</strong> ${o.username || 'Client'} (${o.phone || ''})</p>
+        <p><strong>Moyen de Paiement :</strong> ${o.method || 'Mobile Money'}</p>
+        <p><strong>Statut :</strong> ${o.status.toUpperCase()}</p>
+        <p><strong>Réf Transaction :</strong> ${o.proof || 'N/A'}</p>
+
+        <table class="table">
+          <thead>
+            <tr><th>Article</th><th>Prix Unit.</th><th>Qté</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            ${(o.items || []).map(i => `<tr><td>${i.title}</td><td>${AdminApp.formatFCFA(i.price)}</td><td>${i.quantity || 1}</td><td>${AdminApp.formatFCFA((i.price || 0) * (i.quantity || 1))}</td></tr>`).join('')}
+          </tbody>
+        </table>
+
+        <div class="total-row">Montant Réglé : ${AdminApp.formatFCFA(o.total)}</div>
+        <div class="footer">
+          Merci pour votre achat sur SPIDER SHOP !<br>
+          Assistance 24/7 disponible sur le site.
+        </div>
+      </div>
+      <script>
+        window.print();
+      <\/script>
+    </body>
+    </html>
+  `;
+
+  const win = window.open('', '_blank');
+  win.document.write(receiptHtml);
+  win.document.close();
+}
+</script>
+
+</body>
+</html>

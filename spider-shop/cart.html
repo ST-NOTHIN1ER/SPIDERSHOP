@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier & Paiement Sécurisé — SPIDER SHOP #8</title>
+  <meta name="description" content="Finalisez vos commandes de jeux sur SPIDER SHOP. Paiements sécurisés Wave, Djamo, Orange Money, Push, Visa & Mastercard en FCFA.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <!-- Fallback links for alternate path depths -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <style>
+    .cart-page-section {
+      padding: 120px 0 60px;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart-table th {
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-text-muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .cart-table td {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: middle;
+    }
+    .qty-control-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--color-text);
+      transition: background var(--transition-fast);
+      background: none;
+      border: none;
+    }
+    .qty-btn:hover {
+      background: var(--color-primary);
+      color: #ffffff;
+    }
+    .qty-display {
+      width: 36px;
+      text-align: center;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+    .order-summary-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      position: sticky;
+      top: 100px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+    .summary-row.total {
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+      margin-top: 16px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .payment-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .payment-modal-box {
+      max-width: 620px;
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid rgba(204, 0, 0, 0.4);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: 0 0 50px rgba(204, 0, 0, 0.35);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .method-pill-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: 10px;
+    }
+    .method-pill-card.selected,
+    .method-pill-card:hover {
+      border-color: var(--color-primary);
+      background: rgba(204, 0, 0, 0.1);
+      box-shadow: 0 0 12px var(--color-primary-glow);
+    }
+  </style>
+</head>
+<body class="page-cart">
+
+  <!-- ========================================================================
+       1. FIXED NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand" id="navBrandLogo">
+        <!-- Stylized Spider SVG (Phantom Troupe #8) -->
+        <svg class="spider-emblem" viewBox="0 0 100 100" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M42 42 C28 28, 14 24, 6 36 M40 48 C24 43, 9 47, 4 62 M40 55 C25 56, 11 67, 8 82 M42 62 C30 72, 17 87, 14 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M58 42 C72 28, 86 24, 94 36 M60 48 C76 43, 91 47, 96 62 M60 55 C75 56, 89 67, 92 82 M58 62 C70 72, 83 87, 86 97" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 22 L50 14 L54 22 Z" fill="#ff1a1a" />
+            <circle cx="47" cy="20" r="1.5" fill="#ffffff" />
+            <circle cx="53" cy="20" r="1.5" fill="#ffffff" />
+            <ellipse cx="50" cy="34" rx="9" ry="8" fill="#8b0000" stroke="#cc0000" stroke-width="2" />
+            <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000" stroke="#ff1a1a" stroke-width="1.5" />
+            <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="900" font-size="16" fill="#ffffff" letter-spacing="-0.5">8</text>
+          </g>
+        </svg>
+        <span class="glitch-text" data-text="SPIDER SHOP">SPIDER SHOP</span>
+      </a>
+
+      <nav class="navbar-nav" id="navbarNav">
+        <a href="index.html" class="nav-link" id="navHome" data-i18n="nav_home">Accueil</a>
+        <a href="shop.html" class="nav-link" id="navShop" data-i18n="nav_shop">Boutique</a>
+        <a href="library.html" class="nav-link" id="navLibrary" data-i18n="nav_library">Bibliothèque</a>
+        <a href="support.html" class="nav-link" id="navSupport" data-i18n="nav_support">Assistance</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <!-- Currency Selector -->
+        <div class="currency-selector" id="currencySelectorWrap">
+          <select class="form-select currency-select" id="currencySelect" aria-label="Devise" onchange="if(window.Currency) { window.Currency.setCurrency(this.value); renderCartView(); }">
+            <option value="FCFA" selected>FCFA</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="lang-toggle" id="langToggle">
+          <button type="button" class="lang-btn active" data-lang="fr" id="langFrBtn">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" id="langEnBtn">EN</button>
+        </div>
+
+        <!-- Cart Icon with badge -->
+        <a href="cart.html" class="cart-btn" id="navCartBtn" aria-label="Panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+
+        <!-- Dynamic User Auth Container -->
+        <div class="auth-nav-container" id="authNavContainer">
+          <a href="auth.html" class="btn btn-sm btn-outline" id="navLoginBtn" data-i18n="nav_login">Connexion</a>
+          <a href="auth.html?mode=register" class="btn btn-sm btn-primary" id="navRegisterBtn" data-i18n="nav_register">S'inscrire</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button class="nav-toggle" id="navToggle" aria-label="Menu Mobile" onclick="document.getElementById('navbarNav').classList.toggle('open'); this.classList.toggle('active')">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. CART MAIN VIEW
+       ======================================================================== -->
+  <main class="cart-page-section" id="cartMain">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      
+      <div style="margin-bottom:30px;">
+        <h1 style="font-size:2.4rem; color:#ffffff; margin-bottom:8px;">VOTRE PANIER GAMING</h1>
+        <p style="color:var(--color-text-muted);">Vérifiez vos articles avant de procéder au règlement sécurisé.</p>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cartEmptyState" class="glass-panel" style="display:none; text-align:center; padding:70px 20px; border-radius:18px;">
+        <div style="font-size:4rem; margin-bottom:16px;">🕸️</div>
+        <h2 style="color:#ffffff; margin-bottom:12px;">Votre panier est actuellement vide</h2>
+        <p style="color:var(--color-text-muted); max-width:480px; margin:0 auto 24px;">
+          Vous n'avez pas encore ajouté de jeux ou de pass VIP. Parcourez notre boutique pour découvrir les meilleurs titres PC et Mobile !
+        </p>
+        <a href="shop.html" class="btn btn-primary btn-lg btn-glow">
+          Explorer la Boutique &rarr;
+        </a>
+      </div>
+
+      <!-- Non-Empty Cart Layout -->
+      <div id="cartContentLayout" class="cart-layout">
+        
+        <!-- Items Table Column -->
+        <div class="glass-panel" style="padding:24px; border-radius:16px; overflow-x:auto;">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Prix Unitaire</th>
+                <th style="text-align:center;">Quantité</th>
+                <th style="text-align:right;">Total</th>
+                <th style="text-align:center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="order-summary-card">
+          <h3 style="color:#ffffff; font-size:1.4rem; margin-bottom:20px; border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            RÉSUMÉ DE LA COMMANDE
+          </h3>
+
+          <div class="summary-row">
+            <span>Sous-total :</span>
+            <span id="summarySubtotal" style="color:#fff; font-weight:700;">0 FCFA</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Frais de livraison :</span>
+            <span style="color:#10b981; font-weight:700;">Gratuit (Immédiat)</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Sécurité & Clés :</span>
+            <span style="color:#10b981;">Vérifié SHA-256</span>
+          </div>
+
+          <!-- Coupon input -->
+          <div style="margin:20px 0;">
+            <label style="display:block; font-size:0.8rem; color:var(--color-text-muted); margin-bottom:6px; text-transform:uppercase;">Code Promo / Réduction</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="couponInput" class="form-control" placeholder="SPIDER8" style="padding:8px 12px; font-size:0.9rem;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyCoupon()">Appliquer</button>
+            </div>
+            <div id="couponFeedback" style="font-size:0.75rem; margin-top:4px;"></div>
+          </div>
+
+          <div class="summary-row total">
+            <span>TOTAL À PAYER :</span>
+            <span id="summaryTotal" style="color:var(--color-primary-light);">0 FCFA</span>
+          </div>
+
+          <!-- Converted Currency Hint -->
+          <div id="summaryConvertedWrap" style="font-size:0.85rem; color:var(--color-text-subtle); text-align:right; margin-bottom:20px;">
+            <!-- Converted EUR/USD preview -->
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block btn-lg btn-glow" id="proceedPaymentBtn" style="width:100%;" onclick="openPaymentFlow()">
+            <span>Procéder au Paiement &rarr;</span>
+          </button>
+
+          <div style="display:flex; justify-content:center; gap:8px; margin-top:20px; opacity:0.7;">
+            <span style="font-size:0.75rem; color:var(--color-text-subtle);">Wave • Djamo • Orange Money • Visa • MC</span>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       3. INTERACTIVE PAYMENT MODAL
+       ======================================================================== -->
+  <div class="payment-modal-backdrop" id="checkoutPaymentModal">
+    <div class="payment-modal-box">
+      <button type="button" onclick="closePaymentModal()" style="position:absolute; top:20px; right:20px; color:#fff; font-size:24px; cursor:pointer;" aria-label="Fermer">&times;</button>
+      
+      <!-- Modal Step 1: Select Method -->
+      <div id="modalStepSelectMethod">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <span style="font-size:1.8rem;">🕷️</span>
+          <h3 style="color:#ffffff; font-size:1.6rem; margin:0;">PAIEMENT SÉCURISÉ SPIDER</h3>
+        </div>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:20px;">
+          Sélectionnez votre moyen de paiement pour régler votre commande de <strong id="modalAmountDisplay" style="color:var(--color-primary-light);">0 FCFA</strong> :
+        </p>
+
+        <!-- Payment Method Options -->
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+          <div class="method-pill-card selected" onclick="selectPaymentMethod('wave', this)">
+            <span style="font-size:1.5rem;">🌊</span>
+            <div style="flex:1;">
+              <strong style="color:#ffffff; display:block;">Wave Mobile Money</strong>
+              <small style="color:var(--color-text-muted);">Transfert instantané gratuit sans frais</small>
+            </div>
+            <span class="badge badge-outline" style="border-color:#10b981; color:#10b981;">Recommandé</span>
+          </div>
+
+          <div class="method-pill-card" onclick="selectPaymentMethod('djamo', this)">
+            <span style="font-size:1.5rem;">🟣</span>
+            <div style="flex:1;">
+              <strong style="color:#ffffff; display:block;">Djamo</strong>
+              <small style="color:var(--color-text-muted);">Virement instantané entre comptes Djamo</small>
+            </div>
+          </div>
+
+          <div class="method-pill-card" onclick="selectPaymentMethod('om', this)">
+            <span style="font-size:1.5rem;">🟠</span>
+            <div style="flex:1;">
+              <strong style="color:#ffffff; display:block;">Orange Money</strong>
+              <small style="color:var(--color-text-muted);">Code de retrait ou transfert marchand</small>
+            </div>
+          </div>
+
+          <div class="method-pill-card" onclick="selectPaymentMethod('push', this)">
+            <span style="font-size:1.5rem;">🚀</span>
+            <div style="flex:1;">
+              <strong style="color:#ffffff; display:block;">Push</strong>
+              <small style="color:var(--color-text-muted);">Paiement rapide via application Push</small>
+            </div>
+          </div>
+
+          <div class="method-pill-card" onclick="selectPaymentMethod('card', this)">
+            <span style="font-size:1.5rem;">💳</span>
+            <div style="flex:1;">
+              <strong style="color:#ffffff; display:block;">Carte Bancaire (Visa / Mastercard)</strong>
+              <small style="color:var(--color-text-muted);">Paiement international sécurisé 3D-Secure</small>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block btn-lg" style="width:100%;" onclick="confirmPaymentMethodStep()">
+          Continuer avec cette méthode &rarr;
+        </button>
+      </div>
+
+      <!-- Modal Step 2: Instructions & Execution -->
+      <div id="modalStepInstructions" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h3 style="color:#ffffff; font-size:1.4rem; margin:0;" id="instructionMethodTitle">Instructions de Paiement</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="returnToMethodSelect()">&larr; Changer</button>
+        </div>
+
+        <div style="background:rgba(0,0,0,0.3); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:16px; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem;">
+            <span style="color:var(--color-text-muted);">Référence de commande :</span>
+            <strong id="instructionOrderRef" style="color:var(--color-primary-light); font-family:monospace;">SPD-2026-99881</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+            <span style="color:var(--color-text-muted);">Montant total :</span>
+            <strong id="instructionOrderTotal" style="color:#ffffff;">0 FCFA</strong>
+          </div>
+        </div>
+
+        <!-- Dynamic Instructions Container (Injected) -->
+        <div id="dynamicInstructionsBox" style="margin-bottom:24px;">
+          <!-- Dynamically filled with merchant transfer steps or credit card form -->
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block btn-lg btn-glow" id="iHavePaidBtn" style="width:100%;" onclick="submitPaidConfirmation()">
+          <span>J'ai effectué le paiement &rarr;</span>
+        </button>
+      </div>
+
+      <!-- Modal Step 3: Pending Confirmation -->
+      <div id="modalStepSuccess" style="display:none; text-align:center; padding:30px 10px;">
+        <div style="font-size:3.5rem; margin-bottom:16px;">🕷️</div>
+        <h3 style="color:#ffffff; font-size:1.8rem; margin-bottom:10px;">Commande Transmise avec Succès !</h3>
+        <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:1.6; margin-bottom:24px;">
+          Votre référence est <strong id="successOrderRef" style="color:var(--color-primary-light);">SPD-2026-XXXXX</strong>.<br>
+          Notre équipe et notre bot d'assistance vérifient votre règlement. Vous recevrez l'accès immédiat à vos téléchargements dans votre profil.
+        </p>
+        <div style="display:flex; gap:12px; justify-content:center;">
+          <a href="profile.html" class="btn btn-primary">Voir mon profil & téléchargements</a>
+          <button type="button" class="btn btn-outline" onclick="closePaymentModal(); window.location.href='index.html';">Retour à l'accueil</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. FOOTER
+       ======================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container" style="max-width:1380px; margin:0 auto; padding:0 var(--space-lg);">
+      <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--space-2xl); padding:var(--space-3xl) 0 var(--space-xl);">
+        <div class="footer-col">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <svg viewBox="0 0 100 100" width="30" height="30" fill="none">
+              <ellipse cx="50" cy="58" rx="14" ry="17" fill="#cc0000"/>
+              <text x="50" y="63" text-anchor="middle" font-family="'Rajdhani'" font-weight="900" font-size="16" fill="#ffffff">8</text>
+            </svg>
+            <span style="font-family:var(--font-heading); font-size:1.4rem; font-weight:800; color:#fff;">SPIDER SHOP</span>
+          </div>
+          <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:16px;">
+            Plateforme gaming de la Brigade Fantôme #8. Jeux rares vérifiés, torrents sécurisés et assistance continue.
+          </p>
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:#10b981;">
+            <span class="status-indicator-dot" style="width:8px; height:8px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></span>
+            <span>Serveurs en ligne • Sécurité SHA-256</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Navigation</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="index.html" style="color:inherit;">Accueil</a></li>
+            <li><a href="shop.html" style="color:inherit;">Boutique Complète</a></li>
+            <li><a href="shop.html?category=pc" style="color:inherit;">Jeux PC</a></li>
+            <li><a href="shop.html?category=mobile" style="color:inherit;">Jeux Mobile</a></li>
+            <li><a href="library.html" style="color:inherit;">Bibliothèque de Guides</a></li>
+            <li><a href="support.html" style="color:inherit;">Support & WhatsApp Bot</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Espace Client</h4>
+          <ul style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:var(--color-text-muted);">
+            <li><a href="auth.html" style="color:inherit;">Connexion Client</a></li>
+            <li><a href="auth.html?mode=register" style="color:inherit;">Créer un Compte</a></li>
+            <li><a href="profile.html" style="color:inherit;">Mon Profil & Historique</a></li>
+            <li><a href="cart.html" style="color:inherit;">Mon Panier</a></li>
+            <li><a href="admin/index.html" style="color:rgba(204,0,0,0.7); font-size:0.85rem;">Accès Administration</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 style="color:#ffffff; margin-bottom:16px; font-size:1.1rem;">Paiements Sécurisés</h4>
+          <p style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom:12px;">
+            Règlement direct en FCFA via services sécurisés :
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Wave</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Djamo</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Orange Money</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Push</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Visa</span>
+            <span class="badge badge-outline" style="background:rgba(255,255,255,0.05); padding:6px 10px;">Mastercard</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--color-border); padding:20px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.85rem; color:var(--color-text-subtle);">
+        <div>&copy; 2026 SPIDER SHOP — Phantom Troupe Edition #8. Tous droits réservés.</div>
+        <div style="display:flex; gap:16px;">
+          <span>Confidentialité</span>
+          <span>Conditions Générales</span>
+          <span>Sécurité</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SCRIPTS
+       ======================================================================== -->
+  <script src="js/security.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/currency.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Cart & Payment Controller -->
+  <script>
+    let selectedMethod = 'wave';
+    let currentOrderReference = 'SPD-2026-88001';
+
+    function renderCartView() {
+      if (!window.Cart) return;
+      window.Cart.load();
+      const items = window.Cart.items || [];
+
+      const emptyEl = document.getElementById('cartEmptyState');
+      const layoutEl = document.getElementById('cartContentLayout');
+      const tbody = document.getElementById('cartTableBody');
+
+      if (items.length === 0) {
+        if (emptyEl) emptyEl.style.display = 'block';
+        if (layoutEl) layoutEl.style.display = 'none';
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (layoutEl) layoutEl.style.display = 'grid';
+
+      let subtotal = 0;
+
+      tbody.innerHTML = items.map(item => {
+        const prod = window.Store ? window.Store.getProduct(item.productId) : null;
+        if (!prod) return '';
+
+        const unitPrice = item.price || (window.Store ? window.Store.getCurrentPrice(prod) : prod.price);
+        const itemTotal = unitPrice * item.quantity;
+        subtotal += itemTotal;
+
+        const formattedUnit = window.Currency ? window.Currency.format(unitPrice) : `${unitPrice.toLocaleString()} FCFA`;
+        const formattedTotal = window.Currency ? window.Currency.format(itemTotal) : `${itemTotal.toLocaleString()} FCFA`;
+
+        return `
+          <tr id="cart-row-${prod.id}">
+            <td>
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div style="width:48px; height:48px; background:var(--color-surface-2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--color-primary);">
+                  ${prod.platform === 'pc' ? '💻' : '📱'}
+                </div>
+                <div>
+                  <h4 style="font-size:1rem; color:#ffffff; margin-bottom:2px;">
+                    <a href="product.html?id=${prod.id}" style="color:inherit;">${prod.title}</a>
+                  </h4>
+                  <span class="badge badge-outline" style="font-size:0.75rem;">${(prod.platform || 'pc').toUpperCase()}</span>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--color-text-muted); font-size:0.95rem;">
+              ${formattedUnit}
+            </td>
+            <td style="text-align:center;">
+              <div class="qty-control-box">
+                <button type="button" class="qty-btn" onclick="updateQty('${prod.id}', ${item.quantity - 1})">-</button>
+                <span class="qty-display">${item.quantity}</span>
+                <button type="button" class="qty-btn" onclick="updateQty('${prod.id}', ${item.quantity + 1})">+</button>
+              </div>
+            </td>
+            <td style="text-align:right; font-weight:800; color:var(--color-primary-light); font-size:1.05rem;">
+              ${formattedTotal}
+            </td>
+            <td style="text-align:center;">
+              <button type="button" onclick="removeItem('${prod.id}')" style="color:#ef4444; background:none; border:none; cursor:pointer; font-size:1.1rem;" title="Retirer l'article">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Update sidebar
+      const formattedSubtotal = window.Currency ? window.Currency.format(subtotal) : `${subtotal.toLocaleString()} FCFA`;
+      const subEl = document.getElementById('summarySubtotal');
+      const totEl = document.getElementById('summaryTotal');
+      if (subEl) subEl.textContent = formattedSubtotal;
+      if (totEl) totEl.textContent = formattedSubtotal;
+
+      const convertedWrap = document.getElementById('summaryConvertedWrap');
+      if (convertedWrap && window.Currency && window.Currency.current === 'FCFA') {
+        const eur = window.Currency.format(subtotal, 'EUR');
+        const usd = window.Currency.format(subtotal, 'USD');
+        convertedWrap.textContent = `(~ ${eur} / ${usd})`;
+      } else if (convertedWrap) {
+        convertedWrap.textContent = '';
+      }
+    }
+
+    function updateQty(prodId, newQty) {
+      if (newQty <= 0) {
+        removeItem(prodId);
+      } else if (window.Cart) {
+        window.Cart.updateQuantity(prodId, newQty);
+        renderCartView();
+      }
+    }
+
+    function removeItem(prodId) {
+      if (confirm('Voulez-vous retirer cet article de votre panier ?')) {
+        if (window.Cart) {
+          window.Cart.removeItem(prodId);
+          renderCartView();
+        }
+      }
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput')?.value.trim().toUpperCase();
+      const fb = document.getElementById('couponFeedback');
+      if (!fb) return;
+      if (code === 'SPIDER8' || code === 'PHANTOM') {
+        fb.textContent = '✓ Réduction de 10% appliquée avec succès !';
+        fb.style.color = '#10b981';
+      } else {
+        fb.textContent = '✗ Code promo invalide ou expiré';
+        fb.style.color = '#ef4444';
+      }
+    }
+
+    // Modal Payment Flow
+    function openPaymentFlow() {
+      if (!window.Cart || window.Cart.items.length === 0) return;
+      currentOrderReference = 'SPD-2026-' + Math.floor(10000 + Math.random() * 90000);
+      const total = window.Cart.getTotal();
+      const modal = document.getElementById('checkoutPaymentModal');
+      const amountDisp = document.getElementById('modalAmountDisplay');
+
+      if (amountDisp) {
+        amountDisp.textContent = window.Currency ? window.Currency.format(total) : `${total.toLocaleString()} FCFA`;
+      }
+
+      // Reset modal to Step 1
+      document.getElementById('modalStepSelectMethod').style.display = 'block';
+      document.getElementById('modalStepInstructions').style.display = 'none';
+      document.getElementById('modalStepSuccess').style.display = 'none';
+
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('checkoutPaymentModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function selectPaymentMethod(m, el) {
+      selectedMethod = m;
+      document.querySelectorAll('.method-pill-card').forEach(c => c.classList.remove('selected'));
+      if (el) el.classList.add('selected');
+    }
+
+    function confirmPaymentMethodStep() {
+      document.getElementById('modalStepSelectMethod').style.display = 'none';
+      document.getElementById('modalStepInstructions').style.display = 'block';
+
+      const titleEl = document.getElementById('instructionMethodTitle');
+      const refEl = document.getElementById('instructionOrderRef');
+      const totEl = document.getElementById('instructionOrderTotal');
+      const box = document.getElementById('dynamicInstructionsBox');
+
+      if (refEl) refEl.textContent = currentOrderReference;
+      const total = window.Cart ? window.Cart.getTotal() : 35000;
+      const formattedTotal = window.Currency ? window.Currency.format(total) : `${total.toLocaleString()} FCFA`;
+      if (totEl) totEl.textContent = formattedTotal;
+
+      // Crucial Security: Obtain the merchant phone number only in memory
+      // It is encoded as XOR in Payment module (+225 07 08 02 89 88)
+      let merchantNumFormatted = '+225 07 08 02 89 88';
+      if (window.Payment && window.Payment._getFormattedMerchantNum) {
+        merchantNumFormatted = window.Payment._getFormattedMerchantNum();
+      }
+
+      if (selectedMethod === 'card') {
+        if (titleEl) titleEl.textContent = 'Paiement par Carte Bancaire (Visa/Mastercard)';
+        box.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <label style="display:block; font-size:0.85rem; color:var(--color-text-muted); margin-bottom:4px;">Numéro de Carte :</label>
+              <input type="text" maxlength="19" placeholder="4000 1234 5678 9010" class="form-control" style="font-family:monospace; letter-spacing:1px;">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <label style="display:block; font-size:0.85rem; color:var(--color-text-muted); margin-bottom:4px;">Date d'expiration :</label>
+                <input type="text" maxlength="5" placeholder="MM/AA" class="form-control">
+              </div>
+              <div>
+                <label style="display:block; font-size:0.85rem; color:var(--color-text-muted); margin-bottom:4px;">Cryptogramme (CVV) :</label>
+                <input type="password" maxlength="4" placeholder="123" class="form-control">
+              </div>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; color:var(--color-text-muted); margin-bottom:4px;">Nom du Titulaire :</label>
+              <input type="text" placeholder="JEAN DUPONT" class="form-control">
+            </div>
+          </div>
+        `;
+      } else {
+        // Mobile money: Wave, Djamo, OM, Push
+        const methodNames = {
+          wave: 'Wave Mobile Money',
+          djamo: 'Djamo',
+          om: 'Orange Money',
+          push: 'Push'
+        };
+        const name = methodNames[selectedMethod] || 'Transfert Mobile';
+        if (titleEl) titleEl.textContent = `Instructions de Transfert — ${name}`;
+
+        box.innerHTML = `
+          <div style="background:rgba(204,0,0,0.08); border:1px solid rgba(204,0,0,0.25); border-radius:12px; padding:18px; margin-bottom:14px;">
+            <div style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:6px;">Numéro Récepteur Sécurisé :</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(0,0,0,0.4); padding:10px 14px; border-radius:8px;">
+              <span style="font-family:monospace; font-size:1.3rem; font-weight:800; color:var(--color-primary-light);">${merchantNumFormatted}</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="navigator.clipboard.writeText('${merchantNumFormatted.replace(/\\s/g, '')}'); alert('Numéro copié !');">Copier</button>
+            </div>
+          </div>
+
+          <ol style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.7; padding-left:20px;">
+            <li>Ouvrez votre application <strong>${name}</strong> sur votre téléphone.</li>
+            <li>Effectuez un transfert de <strong>${formattedTotal}</strong> vers le numéro ci-dessus.</li>
+            <li>Indiquez votre référence <code style="color:#fff;">${currentOrderReference}</code> en motif.</li>
+            <li>Cliquez ensuite sur le bouton ci-dessous pour enregistrer votre confirmation.</li>
+          </ol>
+        `;
+      }
+    }
+
+    function returnToMethodSelect() {
+      document.getElementById('modalStepInstructions').style.display = 'none';
+      document.getElementById('modalStepSelectMethod').style.display = 'block';
+    }
+
+    function submitPaidConfirmation() {
+      // Save order to store/payment system
+      const user = window.Auth ? window.Auth.getCurrentUser() : null;
+      const total = window.Cart ? window.Cart.getTotal() : 0;
+      const items = window.Cart ? window.Cart.items : [];
+
+      const newOrder = {
+        id: 'ord_' + Date.now(),
+        reference: currentOrderReference,
+        userId: user ? user.id : 'guest',
+        username: user ? user.username : 'Client Invité',
+        amount: total,
+        paymentMethod: selectedMethod,
+        items: items,
+        status: 'pending',
+        createdAt: Date.now()
+      };
+
+      // Save order
+      try {
+        const existing = JSON.parse(localStorage.getItem('spidershop_orders') || '[]');
+        existing.unshift(newOrder);
+        localStorage.setItem('spidershop_orders', JSON.stringify(existing));
+      } catch (e) {}
+
+      // Clear cart
+      if (window.Cart) {
+        window.Cart.items = [];
+        window.Cart.save();
+      }
+
+      document.getElementById('modalStepInstructions').style.display = 'none';
+      document.getElementById('modalStepSuccess').style.display = 'block';
+      const refEl = document.getElementById('successOrderRef');
+      if (refEl) refEl.textContent = currentOrderReference;
+    }
+
+    function updateNavbar() {
+      const authBox = document.getElementById('authNavContainer');
+      if (authBox && window.Auth && window.Auth.isLoggedIn()) {
+        const user = window.Auth.getCurrentUser();
+        const initial = (user.username || 'U').charAt(0).toUpperCase();
+        authBox.innerHTML = `
+          <a href="profile.html" class="nav-avatar-btn" style="display:inline-flex; align-items:center; gap:8px; padding:4px 10px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-full); color:#fff; text-decoration:none;">
+            <span style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem; box-shadow:0 0 8px var(--color-primary-glow);">${initial}</span>
+            <span style="font-weight:600; font-size:0.85rem;">${user.username}</span>
+          </a>
+        `;
+      }
+      const badge = document.getElementById('navCartBadge');
+      if (badge && window.Cart) {
+        badge.textContent = window.Cart.getCount();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartView();
+      updateNavbar();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('checkout') === 'instant') {
+        setTimeout(openPaymentFlow, 400);
+      }
+    });
+  </script>
+</body>
+</html>

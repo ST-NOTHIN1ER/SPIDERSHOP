@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets de Support & Assistance | SPIDER SHOP Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23cc0000'/><text x='50' y='65' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>8</text></svg>">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Dynamic Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-box">
+          <h1>Centre d'Assistance & Tickets Clients</h1>
+          <div class="page-breadcrumbs">
+            <span>Spider Shop</span> &bull; <span>Support</span> &bull; <span style="color: var(--accent-light);">Service Après-Vente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="support-role-view-badge" class="badge badge-category" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">
+          Vue Administrateur (Tous les tickets)
+        </span>
+        <div class="live-pill">
+          <span class="live-indicator-dot"></span>
+          <span><strong class="live-visitor-count">38</strong> en ligne</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="admin-content">
+      
+      <!-- 1. Support Stats Row -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Tickets Ouverts</span>
+            <div class="stat-icon amber">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-open-tickets" style="color: #fbbf24;">--</div>
+          <div class="stat-subtext">Nouveaux ou en attente</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">En Cours de Traitement</span>
+            <div class="stat-icon purple">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-progress-tickets" style="color: #c4b5fd;">--</div>
+          <div class="stat-subtext">Pris en charge par un assistant</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Tickets Résolus</span>
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" id="stat-resolved-tickets" style="color: #34d399;">--</div>
+          <div class="stat-subtext"><span class="stat-badge positive">100%</span> satisfaction</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Temps Moyen de Réponse</span>
+            <div class="stat-icon red">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+          </div>
+          <div class="stat-value" style="color: var(--accent-light);">4m 15s</div>
+          <div class="stat-subtext">Via Bot & WhatsApp Direct</div>
+        </div>
+      </section>
+
+      <!-- 2. Filters Bar -->
+      <section class="filter-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="ticket-search" class="form-control" placeholder="Rechercher par ID ticket, client, sujet...">
+        </div>
+
+        <div class="filter-actions">
+          <select id="filter-ticket-status" class="form-control" style="width: auto;">
+            <option value="all">Tous les Statuts</option>
+            <option value="new">Nouveaux (Non pris en charge)</option>
+            <option value="in_progress">En cours</option>
+            <option value="resolved">Résolus</option>
+          </select>
+
+          <select id="filter-assigned" class="form-control" style="width: auto;">
+            <option value="all">Toutes les Assignations</option>
+            <option value="mine">Mes Tickets Assignés</option>
+            <option value="unassigned">Non assignés</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 3. Tickets Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Liste des Demandes d'Assistance</span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID Ticket</th>
+                <th>Client</th>
+                <th>Objet / Préoccupation</th>
+                <th>Statut</th>
+                <th>Date d'ouverture</th>
+                <th>Assigné à</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL: TICKET DETAIL & CHAT CONVERSATION
+     ========================================================================== -->
+<div id="ticket-detail-modal" class="modal-overlay">
+  <div class="modal-container modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="ticket-modal-title">Traitement du Ticket</span>
+      </h3>
+      <button class="modal-close" data-dismiss="modal">&times;</button>
+    </div>
+
+    <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <!-- Client & Assignment Card -->
+      <div id="ticket-modal-client-card" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Messages History Container -->
+      <div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--text-muted); text-transform: uppercase;">Fil de Discussion</h4>
+        <div id="ticket-chat-container" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; min-height: 220px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- Chat messages rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Reply Box -->
+      <div id="ticket-reply-section">
+        <label class="form-label">Répondre au Client</label>
+        <textarea id="ticket-reply-text" class="form-control" rows="3" placeholder="Tapez votre réponse ici. Le message sera transmis directement au client et synchronisé avec le bot..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer" id="ticket-modal-footer">
+      <button class="btn btn-secondary btn-sm" data-dismiss="modal">Fermer</button>
+      <button class="btn btn-danger btn-sm" id="btn-resolve-ticket" onclick="markCurrentTicketResolved()">Marquer comme Résolu</button>
+      <button class="btn btn-primary btn-sm" id="btn-send-reply" onclick="sendTicketReply()">Envoyer la Réponse</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../js/security.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/currency.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/analytics.js"></script>
+<script src="../js/bot.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+
+<script>
+let currentViewingTicketId = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await AdminApp.init('support');
+  adjustRoleView();
+  renderTickets();
+  setupEventListeners();
+});
+
+function adjustRoleView() {
+  const user = AdminApp.currentUser || { username: 'SANTA KLAUSS', role: 'super' };
+  const badge = document.getElementById('support-role-view-badge');
+  if (user.role === 'assistant') {
+    badge.textContent = `Vue Assistant (${user.username})`;
+    badge.className = 'sidebar-user-role role-assistant';
+  } else {
+    badge.textContent = `Vue Administrateur (${user.username})`;
+    badge.className = 'sidebar-user-role role-admin';
+  }
+}
+
+function setupEventListeners() {
+  document.getElementById('ticket-search').addEventListener('input', renderTickets);
+  document.getElementById('filter-ticket-status').addEventListener('change', renderTickets);
+  document.getElementById('filter-assigned').addEventListener('change', renderTickets);
+}
+
+function renderTickets() {
+  const allTickets = AdminApp.getTickets();
+  const user = AdminApp.currentUser || { username: 'SANTA KLAUSS', role: 'super' };
+  const isAssistant = user.role === 'assistant';
+
+  // Assistant only sees tickets assigned to them or unassigned
+  let tickets = allTickets;
+  if (isAssistant) {
+    tickets = allTickets.filter(t => t.assignedTo === user.username || !t.assignedTo);
+  }
+
+  // Compute Stats
+  const openCount = allTickets.filter(t => t.status === 'new').length;
+  const progressCount = allTickets.filter(t => t.status === 'in_progress').length;
+  const resolvedCount = allTickets.filter(t => t.status === 'resolved').length;
+
+  document.getElementById('stat-open-tickets').textContent = openCount;
+  document.getElementById('stat-progress-tickets').textContent = progressCount;
+  document.getElementById('stat-resolved-tickets').textContent = resolvedCount;
+
+  // Filter Table
+  const search = document.getElementById('ticket-search').value.toLowerCase().trim();
+  const statusFilter = document.getElementById('filter-ticket-status').value;
+  const assignFilter = document.getElementById('filter-assigned').value;
+
+  const filtered = tickets.filter(t => {
+    const matchSearch = !search ||
+      (t.id || '').toLowerCase().includes(search) ||
+      (t.username || '').toLowerCase().includes(search) ||
+      (t.subject || '').toLowerCase().includes(search);
+
+    const matchStatus = statusFilter === 'all' || t.status === statusFilter;
+
+    let matchAssign = true;
+    if (assignFilter === 'mine') matchAssign = t.assignedTo === user.username;
+    else if (assignFilter === 'unassigned') matchAssign = !t.assignedTo;
+
+    return matchSearch && matchStatus && matchAssign;
+  });
+
+  const tbody = document.getElementById('tickets-tbody');
+  tbody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">Aucun ticket correspondant.</td></tr>';
+    return;
+  }
+
+  filtered.forEach(t => {
+    let bClass = 'badge-pending';
+    let bText = 'Nouveau';
+    if (t.status === 'in_progress') {
+      bClass = 'badge-progress';
+      bText = 'En cours';
+    } else if (t.status === 'resolved') {
+      bClass = 'badge-confirmed';
+      bText = 'Résolu';
+    }
+
+    const dateFormatted = new Date(t.date).toLocaleString('fr-FR', {
+      day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+    });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong style="color: var(--accent-light);">${t.id}</strong></td>
+      <td>
+        <div style="font-weight: 600;">${t.username}</div>
+        <div style="font-size: 0.72rem; color: var(--text-muted);">${t.phone || 'Sans numéro'}</div>
+      </td>
+      <td style="max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${t.subject}">
+        <div style="font-weight: 600;">${t.subject}</div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis;">${t.message || ''}</div>
+      </td>
+      <td><span class="badge ${bClass}">${bText}</span></td>
+      <td style="font-size: 0.78rem; color: var(--text-muted);">${dateFormatted}</td>
+      <td>
+        <span class="badge badge-category" style="font-size: 0.8rem;">
+          👤 ${t.assignedTo || 'Non assigné'}
+        </span>
+      </td>
+      <td style="text-align: right;">
+        <div class="table-actions" style="justify-content: flex-end;">
+          <button class="btn btn-primary btn-sm" onclick="openTicketDetail('${t.id}')">
+            Ouvrir & Répondre
+          </button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function openTicketDetail(ticketId) {
+  currentViewingTicketId = ticketId;
+  const tickets = AdminApp.getTickets();
+  const t = tickets.find(item => item.id === ticketId);
+  if (!t) return;
+
+  document.getElementById('ticket-modal-title').textContent = `Ticket #${t.id} — ${t.subject}`;
+  document.getElementById('ticket-reply-text').value = '';
+
+  const user = AdminApp.currentUser || { username: 'SANTA KLAUSS', role: 'super' };
+  const isAdmin = user.role === 'super' || user.role === 'admin';
+
+  // Client card
+  const clientCard = document.getElementById('ticket-modal-client-card');
+  const cleanPhone = (t.phone || '').replace(/\s+/g, '');
+  const waLink = cleanPhone ? `https://wa.me/${cleanPhone.replace('+', '')}?text=${encodeURIComponent(`Bonjour ${t.username}, c'est l'équipe SPIDER SHOP concernant votre ticket #${t.id} :`)}` : null;
+
+  clientCard.innerHTML = `
+    <div>
+      <div style="font-weight: 700; font-size: 1.05rem;">Client : ${t.username}</div>
+      <div style="font-size: 0.8rem; color: var(--text-muted);">Contact : ${t.phone || 'Non renseigné'} &bull; ID: ${t.userId || 'N/A'}</div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      ${waLink ? `
+        <a href="${waLink}" target="_blank" class="btn btn-success btn-sm" style="background: #25D366; border: none; color: #fff;">
+          <span>💬 Contacter sur WhatsApp</span>
+        </a>
+      ` : ''}
+
+      ${isAdmin ? `
+        <select id="modal-assign-select" class="form-control" style="width: auto; padding: 0.35rem 0.65rem; font-size: 0.8rem;" onchange="reassignTicket('${t.id}', this.value)">
+          <option value="">Non assigné</option>
+          <option value="SANTA KLAUSS" ${t.assignedTo === 'SANTA KLAUSS' ? 'selected' : ''}>SANTA KLAUSS (Super)</option>
+          <option value="Kurapika_Admin" ${t.assignedTo === 'Kurapika_Admin' ? 'selected' : ''}>Kurapika_Admin</option>
+          <option value="Machi_Support" ${t.assignedTo === 'Machi_Support' ? 'selected' : ''}>Machi_Support (Assistant)</option>
+        </select>
+      ` : `
+        <span class="badge badge-category">Assigné à: ${t.assignedTo || 'Non assigné'}</span>
+      `}
+    </div>
+  `;
+
+  // Render chat messages
+  renderChatMessages(t);
+
+  // Update Resolve Button State
+  const resolveBtn = document.getElementById('btn-resolve-ticket');
+  if (t.status === 'resolved') {
+    resolveBtn.textContent = 'Rouvrir le Ticket';
+    resolveBtn.className = 'btn btn-secondary btn-sm';
+  } else {
+    resolveBtn.textContent = 'Marquer comme Résolu';
+    resolveBtn.className = 'btn btn-danger btn-sm';
+  }
+
+  AdminApp.openModal('ticket-detail-modal');
+}
+
+function renderChatMessages(ticket) {
+  const chatContainer = document.getElementById('ticket-chat-container');
+  chatContainer.innerHTML = '';
+
+  // Initial user message
+  chatContainer.innerHTML += `
+    <div style="align-self: flex-start; max-width: 80%; background: var(--surface-3); border: 1px solid var(--border); border-radius: 10px 10px 10px 0; padding: 0.75rem 1rem;">
+      <div style="font-size: 0.72rem; color: #6ee7b7; font-weight: 700; margin-bottom: 0.25rem;">
+        ${ticket.username} (Client)
+      </div>
+      <div style="color: var(--text); font-size: 0.88rem; line-height: 1.4;">
+        ${ticket.message}
+      </div>
+      <div style="font-size: 0.65rem; color: var(--text-dim); text-align: right; margin-top: 0.3rem;">
+        ${new Date(ticket.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+      </div>
+    </div>
+  `;
+
+  // Subsequent replies
+  (ticket.replies || []).forEach(r => {
+    const isClient = r.sender === 'user';
+    chatContainer.innerHTML += `
+      <div style="align-self: ${isClient ? 'flex-start' : 'flex-end'}; max-width: 80%; background: ${isClient ? 'var(--surface-3)' : 'linear-gradient(135deg, rgba(124, 58, 237, 0.35) 0%, rgba(204, 0, 0, 0.2) 100%)'}; border: 1px solid ${isClient ? 'var(--border)' : 'var(--border-accent)'}; border-radius: ${isClient ? '10px 10px 10px 0' : '10px 10px 0 10px'}; padding: 0.75rem 1rem;">
+        <div style="font-size: 0.72rem; color: ${isClient ? '#6ee7b7' : '#c4b5fd'}; font-weight: 700; margin-bottom: 0.25rem;">
+          ${isClient ? ticket.username : (r.author || 'Assistant SPIDER')}
+        </div>
+        <div style="color: var(--text); font-size: 0.88rem; line-height: 1.4;">
+          ${r.text}
+        </div>
+        <div style="font-size: 0.65rem; color: var(--text-dim); text-align: right; margin-top: 0.3rem;">
+          ${new Date(r.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+        </div>
+      </div>
+    `;
+  });
+
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+function sendTicketReply() {
+  if (!currentViewingTicketId) return;
+  const replyInput = document.getElementById('ticket-reply-text');
+  const text = replyInput.value.trim();
+  if (!text) {
+    alert('Veuillez saisir votre message de réponse.');
+    return;
+  }
+
+  const tickets = AdminApp.getTickets();
+  const t = tickets.find(item => item.id === currentViewingTicketId);
+  if (!t) return;
+
+  const user = AdminApp.currentUser || { username: 'SANTA KLAUSS' };
+
+  if (!t.replies) t.replies = [];
+  t.replies.push({
+    sender: 'staff',
+    author: user.username,
+    text: text,
+    date: new Date().toISOString()
+  });
+
+  if (t.status === 'new') {
+    t.status = 'in_progress';
+  }
+  if (!t.assignedTo) {
+    t.assignedTo = user.username;
+  }
+
+  AdminApp.saveTickets(tickets);
+  AdminApp.addAdminLog(`Réponse envoyée au ticket ${t.id} (${t.username})`);
+  AdminApp.showToast('Réponse envoyée au client avec succès !', 'success');
+
+  replyInput.value = '';
+  renderChatMessages(t);
+  renderTickets();
+}
+
+function markCurrentTicketResolved() {
+  if (!currentViewingTicketId) return;
+  const tickets = AdminApp.getTickets();
+  const t = tickets.find(item => item.id === currentViewingTicketId);
+  if (!t) return;
+
+  const isResolved = t.status === 'resolved';
+  t.status = isResolved ? 'in_progress' : 'resolved';
+
+  AdminApp.saveTickets(tickets);
+  AdminApp.addAdminLog(`Ticket ${t.id} marqué comme ${isResolved ? 'réouvert' : 'résolu'}`);
+  AdminApp.showToast(`Ticket ${t.id} ${isResolved ? 'réouvert' : 'résolu'}.`, isResolved ? 'info' : 'success');
+
+  openTicketDetail(t.id);
+  renderTickets();
+}
+
+function reassignTicket(ticketId, newAssignee) {
+  const tickets = AdminApp.getTickets();
+  const t = tickets.find(item => item.id === ticketId);
+  if (!t) return;
+
+  t.assignedTo = newAssignee;
+  AdminApp.saveTickets(tickets);
+  AdminApp.addAdminLog(`Réassignation du ticket ${ticketId} à ${newAssignee || 'Non assigné'}`);
+  AdminApp.showToast(`Ticket assigné à ${newAssignee || 'Non assigné'}`, 'info');
+  renderTickets();
+}
+</script>
+
+</body>
+</html>
