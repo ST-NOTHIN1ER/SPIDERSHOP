@@ -1,4 +1,5 @@
 # SPIDER SHOP v2.0 — Plateforme Gaming Sécurisée
+<img width="1024" height="1024" alt="spider_logo" src="https://github.com/user-attachments/assets/c5726220-d75b-4574-95bd-ec28cc757dae" />
 
 Application full-stack prête pour la production : **Node.js + Express + SQLite (`node:sqlite`)**, authentification **bcrypt + JWT HttpOnly + CSRF**, passerelle de paiement **SasPay-ready + Webhook HMAC**, bot d'assistance réactif avec escalade vers les assistants humains, système d'échange d'articles avec ticket automatique, permissions granulaires (max 5 admins secondaires), et **chat interne temps réel** pour toute l'équipe.
 
